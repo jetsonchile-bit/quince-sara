@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mis 15 Años · Sara Valentina</title>
+<meta name="description" content="Invitación a los 15 años de Sara Valentina" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  /* ============ TEMA POR DEFECTO (Real Dorado) ============ */
+  :root{
+    --fondoA:#f8efd6;  --fondoB:#efe0bd;
+    --principal:#a97f22; --secundario:#2a3f7e; --acento:#f3e2b6;
+    --oro:#bd942f; --rojo:#c0283f; --rojoOsc:#8c1a2c;
+    --texto:#3a2a0e; --textoSuave:#5d4820;
+    --tarjeta:#fffdf5; --borde:#e6cd94; --btnText:#ffffff;
+    --gradTitulo:linear-gradient(135deg,#bd942f 0%,#8a6a1c 45%,#c0283f 100%);
+    --gradBoton:linear-gradient(135deg,#33498f 0%,#22315f 100%);
+    --gradOro:linear-gradient(135deg,#e0bc5f 0%,#bd942f 100%);
+    --sombra:0 14px 44px rgba(120,90,25,.24);
+    --sombraSuave:0 5px 18px rgba(120,90,25,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:19px; line-height:1.66;
+    color:var(--texto);
+    background:
+      radial-gradient(55% 45% at 15% 10%, rgba(46,74,150,.24), transparent 60%),
+      radial-gradient(55% 50% at 85% 90%, rgba(168,30,50,.20), transparent 62%),
+      radial-gradient(130% 120% at 50% 6%, #fffdf7 0%, #faf3e1 55%, #f2e7cf 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    transition:background .6s ease,color .6s ease;
+  }
+  #fondo{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .contenido{position:relative;z-index:1}
+  .script{font-family:'Great Vibes',cursive;font-weight:400}
+  .sans{font-family:'Montserrat',system-ui,sans-serif}
+
+  /* ============ SELECTOR DE TEMA ============ */
+  .temas{
+    position:fixed; top:14px; right:14px; z-index:50;
+    display:flex; align-items:center; gap:9px;
+    background:rgba(255,255,255,.82); backdrop-filter:blur(10px);
+    padding:9px 13px; border-radius:40px;
+    border:1px solid var(--borde); box-shadow:var(--sombraSuave);
+  }
+  .temas .lbl{
+    font-family:'Montserrat',sans-serif; font-size:9px; letter-spacing:1.6px;
+    text-transform:uppercase; color:var(--textoSuave); font-weight:500;
+  }
+  .temas button{
+    width:25px;height:25px;border-radius:50%;cursor:pointer;
+    border:2px solid rgba(255,255,255,.9); padding:0;
+    box-shadow:0 2px 7px rgba(0,0,0,.16); transition:transform .2s,outline-color .2s;
+    outline:2px solid transparent; outline-offset:2px;
+  }
+  .temas button:hover{transform:scale(1.16)}
+  .temas button[aria-pressed="true"]{outline-color:var(--textoSuave)}
+  .t-rosa{background:linear-gradient(135deg,#e0bc5f,#a97f22)}
+  .t-azul{background:linear-gradient(135deg,#3a56a0,#26386f)}
+  .t-dorado{background:linear-gradient(135deg,#c0283f,#a11f34)}
+
+  /* ============ PORTADA ============ */
+  .hero{
+    min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center;
+    padding:80px 22px 50px;
+  }
+  .marco{
+    position:relative; max-width:560px; width:100%;
+    padding:52px 30px 44px;
+    border:1px solid var(--oro);
+    border-radius:4px;
+    background:rgba(12,12,28,.32);
+    backdrop-filter:blur(3px);
+  }
+  .marco::before{
+    content:''; position:absolute; inset:7px;
+    border:1px solid var(--oro); opacity:.45; border-radius:2px; pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'Montserrat',sans-serif; font-size:12px; font-weight:600;
+    letter-spacing:4.5px; text-transform:uppercase; color:var(--textoSuave);
+    margin-bottom:18px;
+  }
+  .nombre{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(3rem,12vw,5.2rem); line-height:1.3;
+    background:var(--gradTitulo); -webkit-background-clip:text; background-clip:text;
+    color:transparent; padding:.16em .2em .24em; overflow:visible;
+  }
+  .apellidos{
+    font-family:'Cormorant Garamond',serif; font-weight:300;
+    font-size:clamp(1.1rem,4.2vw,1.65rem); letter-spacing:5px;
+    text-transform:uppercase; color:var(--textoSuave); margin-top:2px;
+  }
+  .quince{ margin:26px 0 20px; display:flex; align-items:center; justify-content:center; gap:20px }
+  .quince .linea{ flex:1; max-width:78px; height:1px; background:var(--oro); opacity:.75 }
+  .quince .num{
+    font-family:'Cormorant Garamond',serif; font-weight:300;
+    font-size:clamp(3.6rem,15vw,6rem); line-height:1;
+    background:var(--gradTitulo); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .quince .anios{
+    font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:4px;
+    text-transform:uppercase; color:var(--textoSuave); margin-top:8px;
+  }
+  .frase{ font-style:italic; font-size:1.15rem; color:var(--textoSuave); max-width:400px; margin:0 auto }
+  .scroll-hint{
+    margin-top:40px; font-family:'Montserrat',sans-serif; font-size:10px;
+    letter-spacing:3px; text-transform:uppercase; color:var(--textoSuave); opacity:.75;
+    animation:flota 2.6s ease-in-out infinite;
+  }
+  @keyframes flota{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(9px);opacity:1}}
+
+  /* (la rosa encantada ahora es una imagen real: img/rosa-cupula.jpg) */
+
+  /* ============ SECCIONES ============ */
+  section.bloque{ max-width:660px; margin:0 auto; padding:34px 20px }
+  .tarjeta{
+    position:relative;
+    background:var(--tarjeta);
+    border:1px solid var(--borde);
+    border-radius:3px;
+    padding:46px 32px 40px;
+    box-shadow:var(--sombra);
+  }
+  .tarjeta::before{
+    content:''; position:absolute; inset:8px;
+    border:1px solid var(--oro); opacity:.35; pointer-events:none; border-radius:2px;
+  }
+  .esquina{ position:absolute; width:26px; height:26px; color:var(--oro); opacity:.8; pointer-events:none }
+  .esquina.tl{ top:12px; left:12px }
+  .esquina.tr{ top:12px; right:12px; transform:scaleX(-1) }
+  .esquina.bl{ bottom:12px; left:12px; transform:scaleY(-1) }
+  .esquina.br{ bottom:12px; right:12px; transform:scale(-1,-1) }
+
+  h2{
+    font-family:'Great Vibes',cursive; font-weight:400;
+    font-size:clamp(2.6rem,8.5vw,3.7rem); line-height:1.22;
+    text-align:center; color:var(--texto); margin-bottom:4px;
+  }
+  .subtitulo{
+    font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:3.2px;
+    text-transform:uppercase; color:var(--textoSuave); text-align:center; margin-bottom:6px;
+  }
+  .filigrana{ display:block; margin:14px auto 22px; width:150px; height:16px; color:var(--oro) }
+  .intro{ text-align:center; color:var(--textoSuave); font-size:1.18rem; margin-bottom:8px }
+
+  /* ============ FORMULARIO ============ */
+  label{
+    display:block; font-family:'Montserrat',sans-serif; font-size:11px;
+    letter-spacing:2px; text-transform:uppercase; font-weight:600;
+    color:var(--textoSuave); margin:22px 0 7px;
+  }
+  input,textarea{
+    width:100%; padding:13px 15px;
+    border:1px solid var(--borde); border-radius:2px;
+    font-family:'Cormorant Garamond',serif; font-size:1.05rem;
+    background:#fff; color:var(--texto);
+    transition:border-color .25s,box-shadow .25s;
+  }
+  input:focus,textarea:focus{
+    outline:none; border-color:var(--principal);
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--principal) 26%,transparent);
+  }
+  textarea{ min-height:118px; resize:vertical; line-height:1.6 }
+
+  .btn{
+    display:inline-block; cursor:pointer; border:1px solid transparent;
+    border-radius:2px; padding:14px 32px;
+    font-family:'Montserrat',sans-serif; font-size:11px; font-weight:600;
+    font-size:12px; letter-spacing:2.2px; text-transform:uppercase;
+    color:var(--btnText,#fff); background:var(--gradBoton);
+    box-shadow:var(--sombraSuave); text-decoration:none; text-align:center;
+    transition:transform .18s,box-shadow .18s,filter .18s;
+  }
+  .btn:hover{ transform:translateY(-2px); box-shadow:var(--sombra); filter:brightness(1.04) }
+  .btn:active{ transform:translateY(0) }
+  .btn.full{ width:100%; margin-top:26px }
+  .btn.oro{ background:var(--gradOro); color:var(--texto) }
+  .btn.linea{
+    background:transparent; border-color:var(--oro); color:var(--textoSuave);
+    box-shadow:none; padding:11px 22px; font-size:10px;
+  }
+  .btn.linea:hover{ background:var(--acento); box-shadow:none }
+
+  .nota{
+    font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:.6px;
+    color:var(--textoSuave); opacity:.85; margin-top:14px; text-align:center;
+  }
+  .ok{
+    display:none; margin-top:20px; padding:16px;
+    background:var(--acento); border:1px solid var(--oro); border-radius:2px;
+    text-align:center; font-style:italic; font-size:1.08rem; color:var(--texto);
+  }
+
+  .lista{ margin-top:30px; display:grid; gap:13px }
+  .felic{
+    background:linear-gradient(135deg,#fff,var(--acento));
+    border:1px solid var(--borde); border-left:3px solid var(--principal);
+    border-radius:2px; padding:15px 18px;
+  }
+  .felic .de{
+    font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:2px;
+    text-transform:uppercase; font-weight:600; color:var(--textoSuave);
+  }
+  .felic .msg{ margin-top:5px; font-style:italic; color:var(--texto) }
+  .toolbar{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:20px }
+
+  /* ============ UBICACIÓN ============ */
+  .evento{ text-align:center; margin-bottom:22px }
+  .evento .lugar{
+    font-family:'Great Vibes',cursive; font-size:clamp(2.4rem,8vw,3.4rem); color:var(--texto); line-height:1.22;
+  }
+  .evento .dir{ color:var(--textoSuave); font-size:clamp(1.6rem,5.5vw,2.8rem); margin-top:8px; line-height:1.3 }
+  .fechaHora{
+    display:flex; justify-content:center; align-items:stretch; gap:24px;
+    margin-top:20px; flex-wrap:wrap;
+  }
+  .fh{ text-align:center; min-width:98px }
+  .fh .k{
+    font-family:'Montserrat',sans-serif; font-size:9px; letter-spacing:2.6px;
+    text-transform:uppercase; color:var(--textoSuave); margin-bottom:5px;
+  }
+  .fh .v{ font-size:1.5rem; color:var(--texto); line-height:1.25 }
+  .divisorV{ width:1px; background:var(--oro); opacity:.55 }
+  .mapa{
+    border:1px solid var(--oro); border-radius:2px; overflow:hidden;
+    box-shadow:var(--sombraSuave); margin-top:8px;
+  }
+  .mapa iframe{ width:100%; height:320px; border:0; display:block; filter:saturate(.82) }
+
+  /* ============ REGALOS ============ */
+  .regalo{
+    background:linear-gradient(150deg,#fff,var(--acento));
+    border:1px solid var(--borde); border-radius:2px;
+    padding:26px 22px; text-align:center; margin-top:20px;
+  }
+  .regalo .tit{
+    font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:3px;
+    text-transform:uppercase; font-weight:600; color:var(--textoSuave); margin-bottom:12px;
+  }
+  .cuenta{
+    font-family:'Montserrat',sans-serif; font-size:1.25rem; font-weight:500;
+    letter-spacing:3px; color:var(--texto); margin:6px 0;
+  }
+  .titular{ color:var(--textoSuave); font-style:italic; font-size:1rem }
+
+  footer{ text-align:center; padding:56px 22px 70px }
+  footer .fnombre{
+    font-family:'Great Vibes',cursive; font-size:2.6rem;
+    background:var(--gradTitulo); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  footer p{
+    font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--textoSuave); margin-top:10px;
+  }
+
+  /* ============ SALÓN · EL VALS ============ */
+  .ballroom{ position:relative; margin:18px auto 6px; max-width:640px }
+  .vals-img{ display:block; width:100%; max-width:300px; margin:16px auto 6px;
+    border-radius:8px; border:2px solid var(--oro); box-shadow:var(--sombra);
+    filter:brightness(1.05) saturate(1.08) }
+  /* relato / cuento de la quinceañera */
+  .relato{ max-width:560px; margin:6px auto 4px; padding:0 8px; text-align:center }
+  .relato p{ font-family:'Cormorant Garamond',Georgia,serif; font-style:italic;
+    font-weight:400; font-size:clamp(1.16rem,3.6vw,1.5rem); line-height:1.7;
+    color:var(--texto); margin:0 0 15px }
+  .relato p:last-child{ margin-bottom:0; font-style:normal }
+  .relato .rosa-cierre{ font-size:1.35em; font-style:normal }
+  /* foto del jardín encantado (castillo con rosas y paloma blanca) */
+  .jardin-foto{ position:relative; margin:20px auto 10px; max-width:560px; border-radius:14px; overflow:hidden;
+    box-shadow:0 22px 54px rgba(80,28,42,.4), 0 5px 16px rgba(0,0,0,.28); border:3px solid rgba(201,158,74,.85) }
+  .jardin-foto img{ display:block; width:100%; height:auto; will-change:transform;
+    animation:jardinKen 28s ease-in-out infinite alternate }
+  @keyframes jardinKen{ 0%{ transform:scale(1) } 100%{ transform:scale(1.07) } }
+  .jardin-foto::after{ content:''; position:absolute; inset:0; pointer-events:none; border-radius:14px;
+    box-shadow:inset 0 0 36px rgba(40,14,24,.42) }
+  @media(prefers-reduced-motion:reduce){ .jardin-foto img{ animation:none } }
+  /* ====== JARDÍN ENCANTADO — escena cinematográfica con profundidad 3D ====== */
+  .jardin-escena{ position:relative; width:340px; max-width:100%; aspect-ratio:3/4;
+    margin:18px auto 8px; border-radius:16px; overflow:hidden; isolation:isolate;
+    box-shadow:0 26px 64px rgba(60,18,34,.45), 0 6px 18px rgba(0,0,0,.28) }
+  /* foto de fondo con zoom lento (Ken Burns) = vida cinematográfica */
+  .je-foto{ position:absolute; inset:-7%; z-index:0;
+    background:url('img/jardin-magico.jpg?v=1') center/cover no-repeat;
+    transform-origin:52% 46%; animation:kenburns 30s ease-in-out infinite alternate; will-change:transform }
+  @keyframes kenburns{ 0%{ transform:scale(1.05) } 100%{ transform:scale(1.18) translate(-2%,-2.5%) } }
+  /* rayos de luz cálidos que se desplazan lento */
+  .je-rayos{ position:absolute; inset:0; z-index:1; pointer-events:none; mix-blend-mode:screen; opacity:.5;
+    background:linear-gradient(118deg, transparent 38%, rgba(255,226,158,.42) 52%, transparent 66%);
+    animation:jeRayos 11s ease-in-out infinite alternate; will-change:transform }
+  @keyframes jeRayos{ 0%{ transform:translateX(-7%) } 100%{ transform:translateX(7%) } }
+  /* paloma blanca descansando en el jardín (respira suave) */
+  .je-paloma{ position:absolute; z-index:3; left:52%; bottom:9%; width:88px; transform:translateX(-50%);
+    pointer-events:none; filter:drop-shadow(0 6px 7px rgba(30,10,20,.4)) drop-shadow(0 0 11px rgba(255,250,240,.55)) }
+  .je-paloma svg{ width:100%; height:auto; overflow:visible }
+  .je-paloma .pal-body{ fill:#fbfbfe; stroke:#e6e6f0; stroke-width:1 }
+  .je-paloma .pal-wing{ fill:#e9e9f3 }
+  .je-paloma .pal-beak{ fill:#e0a85a }
+  .je-paloma .pal-eye{ fill:#2a2a2a }
+  .je-paloma .pal-sombra{ fill:rgba(30,10,20,.2) }
+  .je-paloma .pal-cuerpo{ transform-box:fill-box; transform-origin:50% 72%; animation:respira 3.6s ease-in-out infinite }
+  @keyframes respira{ 0%,100%{ transform:scale(1) } 50%{ transform:scale(1.03) } }
+  /* destellos de floración que se FUNDEN con las rosas de la foto (mezcla screen, no pegados) */
+  .je-flores{ position:absolute; inset:0; z-index:3; pointer-events:none; mix-blend-mode:screen }
+  .je-flores .flor{ position:absolute; width:calc(48px*var(--s,1)); height:calc(48px*var(--s,1));
+    margin:calc(-24px*var(--s,1)) 0 0 calc(-24px*var(--s,1)); border-radius:50%; opacity:0;
+    will-change:transform,opacity; animation:florece 8s ease-in-out infinite;
+    background:radial-gradient(circle, rgba(255,247,236,.95) 0%, rgba(255,206,172,.5) 34%, rgba(255,190,150,0) 70%) }
+  .je-flores .flor.rosa{ background:radial-gradient(circle, rgba(255,242,247,.95) 0%, rgba(255,182,206,.5) 34%, rgba(255,160,195,0) 70%) }
+  @keyframes florece{
+    0%   { transform:scale(.15); opacity:0 }
+    22%  { opacity:.9 }
+    55%  { transform:scale(1); opacity:.8 }
+    80%  { opacity:.55 }
+    100% { transform:scale(1.18); opacity:0 }
+  }
+  /* motas de luz dorada flotando (vida + profundidad) */
+  .je-motas{ position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden }
+  .je-motas i{ position:absolute; bottom:-8px; width:6px; height:6px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,242,196,.95), rgba(255,220,140,0));
+    animation:jeMota linear infinite; will-change:transform,opacity }
+  @keyframes jeMota{ 0%{ transform:translateY(0) scale(.5); opacity:0 } 18%{ opacity:1 } 82%{ opacity:.75 } 100%{ transform:translateY(-380px) scale(1); opacity:0 } }
+  .je-motas i:nth-child(1){ left:12%; animation-duration:13s; animation-delay:0s;   width:5px;height:5px }
+  .je-motas i:nth-child(2){ left:26%; animation-duration:17s; animation-delay:2.5s; width:7px;height:7px }
+  .je-motas i:nth-child(3){ left:40%; animation-duration:11s; animation-delay:5s }
+  .je-motas i:nth-child(4){ left:54%; animation-duration:19s; animation-delay:1.5s; width:4px;height:4px }
+  .je-motas i:nth-child(5){ left:66%; animation-duration:14s; animation-delay:6.5s; width:7px;height:7px }
+  .je-motas i:nth-child(6){ left:78%; animation-duration:16s; animation-delay:3.5s }
+  .je-motas i:nth-child(7){ left:88%; animation-duration:12s; animation-delay:8s;   width:5px;height:5px }
+  .je-motas i:nth-child(8){ left:33%; animation-duration:20s; animation-delay:9.5s; width:6px;height:6px }
+  /* viñeta + marco dorado elegante = integración y profundidad */
+  .je-vineta{ position:absolute; inset:0; z-index:4; pointer-events:none;
+    background:radial-gradient(125% 100% at 50% 42%, transparent 54%, rgba(28,8,18,.5) 100%) }
+  .je-marco{ position:absolute; inset:0; z-index:5; pointer-events:none; border-radius:16px;
+    border:3px solid rgba(201,158,74,.9);
+    box-shadow:inset 0 0 0 6px rgba(255,240,205,.16), inset 0 0 34px rgba(35,12,22,.55) }
+  @media(prefers-reduced-motion:reduce){
+    .je-foto,.je-rayos,.je-paloma .pal-cuerpo,.je-flores .flor,.je-motas i{ animation:none !important }
+    .je-flores .flor{ opacity:.95; transform:scale(1) }
+  }
+  .escena{ width:100%; height:auto; display:block; overflow:visible }
+  .escena .figura{ fill:var(--texto) }
+  .escena .cabello{ fill:var(--texto) }
+  .escena .bodice{ fill:var(--principal) }
+  .escena .gown{ fill:url(#gownGrad) }
+  .escena .gownSombra{ fill:var(--oro); opacity:.22 }
+  .escena .sombra{ fill:var(--texto); opacity:.12 }
+  .escena .piso{ fill:var(--acento); opacity:.5 }
+  .escena .pisoLinea{ stroke:var(--oro); stroke-width:.6; opacity:.32; fill:none }
+  .escena .ventana{ fill:var(--acento); opacity:.4; stroke:var(--oro); stroke-width:1 }
+  .escena .marcoV{ stroke:var(--oro); stroke-width:1; fill:none; opacity:.55 }
+  .escena .arania{ stroke:var(--oro); fill:none; stroke-width:1.4 }
+  .escena .cera{ fill:var(--oro) }
+  .escena .cristal{ fill:var(--oro) }
+  .escena .glowShape{ fill:url(#spotGrad) }
+  #gownA{ stop-color:var(--principal) }
+  #gownB{ stop-color:var(--oro) }
+  #spotA{ stop-color:var(--oro) }
+  #spotB{ stop-color:var(--oro) }
+  .escena .cielo{ fill:url(#skyGrad) }
+  .escena .sol{ fill:url(#sunGrad) }
+  .escena .castilloLejos{ fill:var(--secundario); opacity:.34 }
+  .escena .castilloCerca{ fill:var(--secundario); opacity:.58 }
+  .escena .torreLuz{ fill:var(--oro) }
+  .escena .follaje{ fill:var(--textoSuave); opacity:.2 }
+  .escena .terraza{ fill:var(--acento); opacity:.6 }
+  .escena .baranda{ stroke:var(--oro); stroke-width:2; fill:none; opacity:.7 }
+  .escena .balaustre{ fill:var(--oro); opacity:.65 }
+  .escena .rosaPetalo{ fill:var(--principal) }
+  .escena .rosaHoja{ fill:var(--textoSuave); opacity:.5 }
+  .escena .gownLinea{ fill:none; stroke:var(--oro); stroke-width:1.4; opacity:.4 }
+
+  /* foto opcional de los bailarines */
+  .fotoBailarines{ margin:20px auto 6px; text-align:center }
+  .fotoBailarines .marcoFoto{
+    position:relative; display:inline-block; padding:9px;
+    border-radius:210px 210px 22px 22px;
+    background:linear-gradient(160deg,var(--oro),var(--principal));
+    box-shadow:var(--sombra);
+    animation:flotaFoto 4.5s ease-in-out infinite;
+  }
+  .fotoBailarines img{
+    display:block; width:100%; max-width:400px; height:auto;
+    aspect-ratio:4/5; object-fit:cover;
+    border-radius:204px 204px 15px 15px;
+    border:3px solid var(--tarjeta);
+  }
+  @keyframes flotaFoto{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+
+  /* ====== CUENTA REGRESIVA ====== */
+  .cuenta-regresiva{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin:20px 0 6px }
+  .cr-box{ min-width:72px; padding:14px 10px; border:1px solid var(--borde); border-radius:4px;
+    background:linear-gradient(160deg,#fff,var(--acento)); box-shadow:var(--sombraSuave); text-align:center }
+  .cr-num{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:2.6rem; line-height:1; color:var(--texto) }
+  .cr-lbl{ font-family:'Montserrat',sans-serif; font-size:8.5px; letter-spacing:2px; text-transform:uppercase; color:var(--textoSuave); margin-top:6px }
+  .cr-msg{ text-align:center; font-style:italic; color:var(--textoSuave); margin-top:10px }
+
+  /* ====== CÓDIGO DE VESTIMENTA ====== */
+  .dresscode{ text-align:center; margin-top:20px }
+  .dresscode .dc{ display:inline-block; padding:9px 20px; border:1px solid var(--oro); border-radius:40px;
+    font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--textoSuave) }
+  .dresscode .dc-nota{ margin:16px auto 0; max-width:640px; font-size:clamp(1.7rem,6vw,3rem); font-style:italic;
+    line-height:1.35; color:var(--textoSuave) }
+
+  /* ====== RSVP ====== */
+  .radiofila{ display:flex; gap:12px; margin-top:8px }
+  .radio-op{ flex:1; cursor:pointer; position:relative }
+  .radio-op input{ position:absolute; opacity:0; inset:0; cursor:pointer }
+  .radio-op span{ display:block; text-align:center; padding:12px; border:1px solid var(--borde); border-radius:3px;
+    font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:1px; color:var(--textoSuave); transition:all .2s }
+  .radio-op input:checked + span{ border-color:var(--principal); background:var(--acento); color:var(--texto); font-weight:600 }
+  .pases-box{ text-align:center; margin:24px auto 10px; padding:20px 18px; max-width:280px;
+    border:1px solid var(--oro); border-radius:14px; background:linear-gradient(160deg,#fff,var(--acento)); box-shadow:var(--sombraSuave) }
+  .pases-num{ font-family:'Cormorant Garamond',serif; font-weight:600; font-size:3.6rem; line-height:1; color:var(--principal) }
+  .pases-lbl{ font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--textoSuave); margin-top:6px }
+  #invOk a{ color:var(--principal) }
+
+  /* ====== GALERÍA + SUBIDA ====== */
+  .galeria-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:8px; margin-top:22px }
+  .galeria-grid figure{ margin:0; position:relative; aspect-ratio:1; border-radius:3px; overflow:hidden;
+    border:1px solid var(--borde); background:var(--acento) }
+  .galeria-grid img,.galeria-grid video{ width:100%; height:100%; object-fit:cover; display:block; cursor:pointer }
+  .galeria-grid .play{ position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; color:#fff;
+    text-shadow:0 2px 8px rgba(0,0,0,.5); font-size:28px }
+  .galeria-vacia{ text-align:center; color:var(--textoSuave); font-style:italic; margin-top:18px; opacity:.8 }
+  .subir-zona{ margin-top:22px; text-align:center; padding:24px 18px; border:2px dashed var(--oro); border-radius:6px; background:var(--acento) }
+  .subir-zona input[type=file]{ display:none }
+  .subir-botones{ display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:16px }
+  .previsualizacion{ display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:8px; margin:16px 0 4px }
+  .prev-item{ margin:0; position:relative; border:1px solid var(--borde); border-radius:8px; overflow:hidden; background:#fff }
+  .prev-item img,.prev-item video{ width:100%; aspect-ratio:1; object-fit:cover; display:block; background:#000 }
+  .prev-quitar{ position:absolute; top:4px; right:4px; width:22px; height:22px; border-radius:50%; border:none; cursor:pointer;
+    background:rgba(0,0,0,.62); color:#fff; font-size:12px; line-height:1; display:grid; place-items:center }
+  .prev-item figcaption{ font-family:'Montserrat',sans-serif; font-size:9px; color:var(--textoSuave); padding:4px 5px;
+    text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+  .barra-prog{ height:6px; background:var(--borde); border-radius:4px; overflow:hidden; margin-top:14px; display:none }
+  .barra-prog i{ display:block; height:100%; width:0; background:var(--principal); transition:width .25s }
+
+  /* ====== FELICITACIÓN CON FOTO ====== */
+  .felic .felic-foto{ margin-top:10px; max-width:170px; border-radius:5px; border:1px solid var(--borde); display:block; cursor:pointer }
+
+  /* ====== CONTACTO / REDES ====== */
+  .redes{ display:flex; justify-content:center; gap:14px; margin-top:20px }
+  .red{ width:46px; height:46px; border-radius:50%; display:grid; place-items:center; border:1px solid var(--oro);
+    color:var(--textoSuave); background:var(--tarjeta); box-shadow:var(--sombraSuave); transition:transform .18s }
+  .red:hover{ transform:translateY(-3px) }
+  .red svg{ width:20px; height:20px; fill:currentColor }
+
+  /* ====== REGALOS: QR / BINANCE ====== */
+  .qr-img{ width:184px; height:184px; object-fit:contain; padding:8px; border-radius:10px; background:#fff;
+    box-shadow:var(--sombraSuave); margin:12px auto 4px; display:block }
+  .cripto{ font-family:'Montserrat',sans-serif; font-size:.95rem; word-break:break-all; color:var(--texto); margin:8px 0 }
+
+  /* ====== BOTONES FLOTANTES ====== */
+  .flotante{ position:fixed; z-index:40; width:54px; height:54px; border-radius:50%; display:grid; place-items:center;
+    box-shadow:var(--sombra); cursor:pointer; border:none }
+  .fab-wa{ right:16px; bottom:16px; background:#25D366; color:#fff }
+  .fab-music{ left:16px; bottom:16px; background:var(--gradBoton); color:var(--texto) }
+  .flotante svg{ width:26px; height:26px; fill:currentColor }
+
+  /* ====== LIGHTBOX ====== */
+  .lightbox{ position:fixed; inset:0; z-index:60; background:rgba(20,10,20,.9); display:none; align-items:center; justify-content:center; padding:20px }
+  .lightbox.on{ display:flex }
+  .lightbox img,.lightbox video{ max-width:96vw; max-height:90vh; border-radius:6px; box-shadow:0 10px 50px rgba(0,0,0,.6) }
+  .lightbox .cerrar{ position:absolute; top:14px; right:20px; color:#fff; font-size:36px; line-height:1; cursor:pointer; background:none; border:none }
+
+  /* ====== PORTADA CINEMATOGRÁFICA (salón real) ====== */
+  .hero{ position:relative }
+  .hero::before{
+    content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(14,16,38,.56), rgba(14,16,38,.38) 44%, rgba(16,14,30,.70)),
+      url('img/biblioteca.jpg?v=3') center / cover no-repeat;
+    filter:brightness(1.04) saturate(1.12);
+  }
+  .hero > *{ position:relative; z-index:1 }
+  /* pareja de vals sobre el salón, detrás del marco */
+  .hero-vals{ position:absolute; inset:0; z-index:0; display:grid; place-items:center; pointer-events:none; overflow:hidden }
+  .hero-vals svg{ width:min(82vh,600px); height:auto; color:#f0d27a; opacity:.22;
+    filter:drop-shadow(0 0 30px rgba(240,210,122,.42));
+    transform-origin:50% 88%; animation:valsGira 6s ease-in-out infinite alternate }
+  .hero-vals .vals-bob{ animation:valsBobFondo 4.2s ease-in-out infinite }
+  .hero-vals .vals-falda{ transform-box:fill-box; transform-origin:50% 0; animation:valsFalda 4.2s ease-in-out infinite alternate }
+  /* texto claro y legible sobre el salón oscuro */
+  .hero .eyebrow,
+  .hero .apellidos,
+  .hero .frase,
+  .hero .anios,
+  .hero .scroll-hint{ color:#efdcae }
+  .hero .apellidos{ text-shadow:0 1px 8px rgba(0,0,0,.55) }
+  .hero .frase{ text-shadow:0 1px 12px rgba(0,0,0,.6) }
+  /* rosa encantada real (imagen) */
+  .rosa-real{
+    display:block; width:min(230px,60vw); height:auto; margin:2px auto 8px;
+    border-radius:14px; border:2px solid var(--oro);
+    box-shadow:0 12px 44px rgba(0,0,0,.55), 0 0 34px rgba(192,40,63,.25);
+    animation:flotaFoto 5s ease-in-out infinite;
+  }
+  #skyA{ stop-color:var(--acento) }
+  #skyB{ stop-color:var(--oro) }
+  #sunA{ stop-color:var(--oro) }
+  #sunB{ stop-color:var(--oro) }
+  .escena .torreLuz{ animation:destella 2.8s ease-in-out infinite }
+
+  .escena .bob{ animation:valsBob 3.6s ease-in-out infinite }
+  .escena .pareja{ transform-box:view-box; transform-origin:400px 384px; animation:vals 3.6s ease-in-out infinite alternate }
+  .escena .falda{ transform-box:view-box; transform-origin:407px 250px; animation:faldea 2.7s ease-in-out infinite alternate }
+  .escena .glowShape{ transform-box:view-box; transform-origin:400px 300px; animation:spot 3.6s ease-in-out infinite }
+  .escena .flama{ transform-box:fill-box; transform-origin:center bottom; animation:flamea 1.6s ease-in-out infinite }
+  .escena .destello{ transform-box:fill-box; transform-origin:center; animation:destella 2.4s ease-in-out infinite }
+  .escena .sube{ animation:subeSube 5.5s ease-in infinite }
+  @keyframes vals{ from{transform:rotate(-4.2deg)} to{transform:rotate(4.2deg)} }
+  @keyframes valsBob{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  @keyframes faldea{ from{transform:rotate(-3deg)} to{transform:rotate(3.4deg)} }
+  @keyframes spot{ 0%,100%{opacity:.45} 50%{opacity:.85} }
+  @keyframes flamea{ 0%,100%{transform:scaleY(1) scaleX(1)} 50%{transform:scaleY(1.28) scaleX(.82)} }
+  @keyframes destella{ 0%,100%{opacity:.25; transform:scale(.7)} 50%{opacity:1; transform:scale(1.1)} }
+  @keyframes subeSube{ 0%{transform:translateY(12px); opacity:0} 16%{opacity:.9} 100%{transform:translateY(-72px); opacity:0} }
+
+  /* ====== PAREJA BAILANDO VALS (fondo) ====== */
+  .fondo-vals{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    display:grid; place-items:center; overflow:hidden;
+  }
+  .fondo-vals svg{
+    width:min(56vh,440px); height:auto; color:#b4892f;
+    opacity:.20;
+    filter:drop-shadow(0 12px 34px rgba(150,110,30,.30));
+    transform-origin:50% 90%;
+    animation:valsGira 6s ease-in-out infinite alternate;
+  }
+  .fondo-vals .vals-bob{ animation:valsBobFondo 4.2s ease-in-out infinite }
+  .fondo-vals .vals-falda{ transform-box:fill-box; transform-origin:50% 0; animation:valsFalda 4.2s ease-in-out infinite alternate }
+  @keyframes valsGira{ from{transform:rotate(-3.4deg)} to{transform:rotate(3.4deg)} }
+  @keyframes valsBobFondo{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+  @keyframes valsFalda{ from{transform:skewX(4.5deg) scaleX(.97)} to{transform:skewX(-4.5deg) scaleX(1.03)} }
+
+  @media(max-width:520px){
+    body{font-size:17px}
+    .tarjeta{padding:38px 20px 34px}
+    .marco{padding:42px 18px 36px}
+    .temas .lbl{display:none}
+    .divisorV{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<canvas id="fondo" aria-hidden="true"></canvas>
+
+<!-- Pareja bailando un vals (silueta animada de fondo) -->
+<div class="fondo-vals" aria-hidden="true">
+  <svg viewBox="0 0 320 300" role="img" aria-label="Una pareja baila un vals">
+    <g class="vals-bob" fill="currentColor">
+      <!-- Caballero -->
+      <path d="M112 150 L100 208 L114 208 L122 162 Z"/>
+      <path d="M122 164 L119 266 L110 266 L116 164 Z"/>
+      <path d="M139 164 L157 254 L148 258 L127 168 Z"/>
+      <ellipse cx="111" cy="268" rx="9" ry="3.5"/>
+      <ellipse cx="154" cy="256" rx="9" ry="3.5" transform="rotate(14 154 256)"/>
+      <path d="M110 92 Q112 78 128 72 Q144 78 146 92 L150 156 Q150 167 139 168 L117 168 Q106 167 108 156 Z"/>
+      <circle cx="128" cy="58" r="13"/>
+      <path d="M146 96 Q176 104 198 138 L192 146 Q172 118 142 106 Z"/>
+      <path d="M115 92 Q98 82 84 70 L79 77 Q94 92 111 102 Z"/>
+      <!-- Dama -->
+      <path d="M204 96 Q160 82 88 71 L86 78 Q158 92 202 106 Z"/>
+      <path class="vals-falda" d="M198 158 C182 186 174 228 158 264 Q154 274 166 274 L256 274 Q268 274 262 262 C248 226 240 186 226 158 Q212 150 198 158 Z"/>
+      <path d="M196 90 Q210 84 220 92 L224 162 Q210 168 200 162 Z"/>
+      <rect x="205" y="72" width="7" height="12" rx="3"/>
+      <circle cx="208" cy="61" r="12"/>
+      <circle cx="220" cy="56" r="6"/>
+      <path d="M200 100 Q182 94 158 94 L158 102 Q182 108 202 110 Z"/>
+      <circle cx="82" cy="72" r="6"/>
+    </g>
+  </svg>
+</div>
+
+<!-- (selector de color retirado) -->
+
+<div class="contenido">
+
+  <!-- ===== PORTADA ===== -->
+  <header class="hero">
+    <!-- Pareja bailando un vals sobre el salón -->
+    <div class="hero-vals" aria-hidden="true">
+      <svg viewBox="0 0 320 300" role="img" aria-label="Una pareja baila un vals">
+        <g class="vals-bob" fill="currentColor">
+          <path d="M112 150 L100 208 L114 208 L122 162 Z"/>
+          <path d="M122 164 L119 266 L110 266 L116 164 Z"/>
+          <path d="M139 164 L157 254 L148 258 L127 168 Z"/>
+          <ellipse cx="111" cy="268" rx="9" ry="3.5"/>
+          <ellipse cx="154" cy="256" rx="9" ry="3.5" transform="rotate(14 154 256)"/>
+          <path d="M110 92 Q112 78 128 72 Q144 78 146 92 L150 156 Q150 167 139 168 L117 168 Q106 167 108 156 Z"/>
+          <circle cx="128" cy="58" r="13"/>
+          <path d="M146 96 Q176 104 198 138 L192 146 Q172 118 142 106 Z"/>
+          <path d="M115 92 Q98 82 84 70 L79 77 Q94 92 111 102 Z"/>
+          <path d="M204 96 Q160 82 88 71 L86 78 Q158 92 202 106 Z"/>
+          <path class="vals-falda" d="M198 158 C182 186 174 228 158 264 Q154 274 166 274 L256 274 Q268 274 262 262 C248 226 240 186 226 158 Q212 150 198 158 Z"/>
+          <path d="M196 90 Q210 84 220 92 L224 162 Q210 168 200 162 Z"/>
+          <rect x="205" y="72" width="7" height="12" rx="3"/>
+          <circle cx="208" cy="61" r="12"/>
+          <circle cx="220" cy="56" r="6"/>
+          <path d="M200 100 Q182 94 158 94 L158 102 Q182 108 202 110 Z"/>
+          <circle cx="82" cy="72" r="6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="marco">
+      <!-- Rosa encantada real bajo la cúpula de cristal -->
+      <img class="rosa-real" src="img/rosa-cupula.jpg?v=3" alt="La rosa encantada bajo la cúpula de cristal" loading="eager" />
+
+      <!-- Foto opcional de la homenajeada en la portada -->
+      <figure class="fotoBailarines" id="fotoPortada" hidden style="margin:4px auto 16px">
+        <div class="marcoFoto"><img id="imgPortada" alt="Sara Valentina" /></div>
+      </figure>
+
+      <div class="eyebrow">Mis Quince Años</div>
+      <div class="nombre script">Sara Valentina</div>
+
+      <div class="quince">
+        <span class="linea"></span>
+        <div>
+          <div class="num">15</div>
+          <div class="anios">Años</div>
+        </div>
+        <span class="linea"></span>
+      </div>
+
+      <p class="frase" id="fraseHero">
+        Una noche mágica en un castillo encantado,<br>donde los sueños de una princesa se hacen realidad.
+      </p>
+    </div>
+    <div class="scroll-hint">Desliza para descubrir</div>
+  </header>
+
+  <!-- ===== EL VALS ===== -->
+  <section class="bloque salon" id="baile">
+    <div class="tarjeta">
+      <div class="subtitulo">Un cuento hecho realidad</div>
+      <h2>El Jardín Encantado</h2>
+      <svg class="filigrana" viewBox="0 0 150 16" aria-hidden="true">
+        <path d="M2 8 H55" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M95 8 H148" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M60 8 Q66 2 72 8 Q66 14 60 8 Z" fill="currentColor" opacity=".65"/>
+        <path d="M90 8 Q84 2 78 8 Q84 14 90 8 Z" fill="currentColor" opacity=".65"/>
+        <circle cx="75" cy="8" r="3" fill="currentColor"/>
+      </svg>
+
+      <div class="ballroom">
+        <figure class="jardin-foto">
+          <img src="img/jardin-sara.jpg?v=1" alt="Jardín de rosas de un castillo encantado con una paloma blanca al atardecer dorado" loading="lazy" />
+        </figure>
+        <svg viewBox="0 0 800 470" class="escena" role="img" aria-hidden="true" style="display:none"
+             aria-label="Una pareja de gala baila un vals en una terraza, con un castillo de cuento al atardecer dorado">
+          <defs>
+            <linearGradient id="gownGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop id="gownA" offset="0"/>
+              <stop id="gownB" offset="1"/>
+            </linearGradient>
+            <radialGradient id="spotGrad" cx="50%" cy="50%" r="50%">
+              <stop id="spotA" offset="0" stop-opacity=".55"/>
+              <stop id="spotB" offset="1" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop id="skyA" offset="0"/>
+              <stop id="skyB" offset="1"/>
+            </linearGradient>
+            <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+              <stop id="sunA" offset="0" stop-opacity=".85"/>
+              <stop id="sunB" offset="1" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- cielo al atardecer -->
+          <rect class="cielo" x="0" y="0" width="800" height="400"/>
+          <ellipse class="sol" cx="400" cy="336" rx="270" ry="210"/>
+
+          <!-- castillo lejano (brumoso) -->
+          <g class="castilloLejos">
+            <rect x="250" y="250" width="16" height="130"/><polygon points="258,214 248,252 268,252"/>
+            <rect x="286" y="272" width="12" height="108"/><polygon points="292,244 284,274 300,274"/>
+            <rect x="518" y="262" width="14" height="118"/><polygon points="525,226 516,264 534,264"/>
+            <rect x="548" y="278" width="12" height="102"/><polygon points="554,250 546,280 562,280"/>
+          </g>
+
+          <!-- castillo principal -->
+          <g class="castilloCerca">
+            <rect x="300" y="330" width="200" height="50"/>
+            <rect x="372" y="248" width="56" height="132"/>
+            <polygon points="400,194 366,250 434,250"/>
+            <rect x="312" y="286" width="34" height="94"/><polygon points="329,242 308,288 350,288"/>
+            <rect x="454" y="286" width="34" height="94"/><polygon points="471,242 450,288 492,288"/>
+            <rect x="350" y="300" width="18" height="80"/><polygon points="359,264 347,302 371,302"/>
+            <rect x="432" y="300" width="18" height="80"/><polygon points="441,264 429,302 453,302"/>
+            <rect x="284" y="344" width="24" height="36"/>
+            <rect x="492" y="344" width="24" height="36"/>
+          </g>
+          <!-- ventanitas iluminadas -->
+          <rect class="torreLuz" x="396" y="272" width="8" height="14" rx="3"/>
+          <rect class="torreLuz" x="325" y="310" width="6" height="11" rx="2"/>
+          <rect class="torreLuz" x="469" y="310" width="6" height="11" rx="2"/>
+
+          <!-- follaje que enmarca -->
+          <path class="follaje" d="M0 0 H212 Q152 42 150 80 Q120 122 60 130 Q20 152 0 192 Z"/>
+          <path class="follaje" d="M800 0 H588 Q648 42 650 80 Q680 122 740 130 Q780 152 800 192 Z"/>
+
+          <!-- resplandor cálido sobre la pareja -->
+          <ellipse class="glowShape" cx="400" cy="300" rx="215" ry="185"/>
+
+          <!-- terraza -->
+          <rect class="terraza" x="0" y="380" width="800" height="90"/>
+          <path class="baranda" d="M0 380 H250 M0 400 H250 M560 380 H800 M560 400 H800"/>
+          <rect class="balaustre" x="24" y="381" width="6" height="18"/>
+          <rect class="balaustre" x="70" y="381" width="6" height="18"/>
+          <rect class="balaustre" x="116" y="381" width="6" height="18"/>
+          <rect class="balaustre" x="162" y="381" width="6" height="18"/>
+          <rect class="balaustre" x="208" y="381" width="6" height="18"/>
+          <rect class="balaustre" x="588" y="381" width="6" height="18"/>
+          <rect class="balaustre" x="634" y="381" width="6" height="18"/>
+          <rect class="balaustre" x="680" y="381" width="6" height="18"/>
+          <rect class="balaustre" x="726" y="381" width="6" height="18"/>
+          <rect class="balaustre" x="772" y="381" width="6" height="18"/>
+
+          <!-- rosales -->
+          <g>
+            <path class="rosaHoja" d="M54 456 Q60 422 70 456 Z"/>
+            <circle class="rosaPetalo" cx="44" cy="442" r="9"/>
+            <circle class="rosaPetalo" cx="66" cy="448" r="8"/>
+            <circle class="rosaPetalo" cx="32" cy="454" r="7"/>
+            <circle class="rosaPetalo" cx="56" cy="460" r="8"/>
+          </g>
+          <g>
+            <path class="rosaHoja" d="M742 456 Q748 422 758 456 Z"/>
+            <circle class="rosaPetalo" cx="756" cy="442" r="9"/>
+            <circle class="rosaPetalo" cx="734" cy="448" r="8"/>
+            <circle class="rosaPetalo" cx="768" cy="454" r="7"/>
+            <circle class="rosaPetalo" cx="744" cy="460" r="8"/>
+          </g>
+
+          <!-- destellos que suben -->
+          <g class="sube" style="animation-delay:0s"><path class="cristal destello" d="M326 340 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z"/></g>
+          <g class="sube" style="animation-delay:1.4s"><path class="cristal destello" d="M470 330 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z"/></g>
+          <g class="sube" style="animation-delay:2.7s"><path class="cristal destello" d="M300 360 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 Z"/></g>
+          <g class="sube" style="animation-delay:.8s"><path class="cristal destello" d="M496 356 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 Z"/></g>
+          <g class="sube" style="animation-delay:3.6s"><path class="cristal destello" d="M366 326 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 Z"/></g>
+
+          <!-- sombra en el piso -->
+          <ellipse class="sombra" cx="416" cy="386" rx="106" ry="12"/>
+
+          <!-- ===== LA PAREJA ===== -->
+          <g class="bob">
+            <g class="pareja">
+
+              <!-- Caballero -->
+              <g>
+                <path class="figura" d="M349 250 L343 380 L336 380 L345 250 Z"/>
+                <path class="figura" d="M361 252 L371 373 L363 377 L351 256 Z"/>
+                <ellipse class="figura" cx="339" cy="381" rx="9" ry="4"/>
+                <ellipse class="figura" cx="368" cy="375" rx="9" ry="4" transform="rotate(10 368 375)"/>
+                <path class="figura" d="M344 246 L369 248 Q371 290 361 320 L354 300 L346 320 Q339 284 344 246 Z"/>
+                <path class="figura" d="M339 176 Q353 168 368 177 L372 250 Q356 258 344 250 Z"/>
+                <!-- brazo interior: rodea la cintura de ella -->
+                <path class="figura" d="M366 187 Q389 191 408 214 L402 222 Q385 201 362 197 Z"/>
+                <!-- brazo exterior: sube a enlazar la mano -->
+                <path class="figura" d="M341 181 Q321 167 302 153 L299 161 Q319 175 339 189 Z"/>
+                <!-- cabeza -->
+                <path class="cabello" d="M339 148 q2 -16 13 -17 q12 1 12 15 q-7 -7 -25 2 Z"/>
+                <circle class="figura" cx="351" cy="151" r="13"/>
+              </g>
+
+              <!-- Dama -->
+              <g>
+                <!-- falda (ondea hacia la derecha) -->
+                <g class="falda">
+                  <path class="gown" d="M402 252 C386 272 378 324 384 384 C404 393 502 393 516 379 C510 322 472 270 426 250 Z"/>
+                  <path class="gownSombra" d="M426 256 C422 302 426 348 438 386 C462 388 494 384 508 378 C504 332 474 284 442 254 Z"/>
+                  <path class="gownLinea" d="M392 372 Q446 384 508 371"/>
+                  <path class="gownLinea" d="M388 340 Q444 352 500 337"/>
+                </g>
+                <!-- brazo exterior: enlaza con la mano de él -->
+                <path class="figura" d="M404 192 Q356 174 302 154 L299 162 Q354 182 406 200 Z"/>
+                <circle class="figura" cx="300" cy="156" r="6"/>
+                <!-- torso / corpiño -->
+                <path class="bodice" d="M397 190 Q408 184 420 191 L424 252 Q409 260 394 251 Z"/>
+                <!-- cuello -->
+                <rect class="figura" x="404" y="168" width="7" height="11" rx="3"/>
+                <!-- brazo interior: sobre el hombro de él -->
+                <path class="figura" d="M406 196 Q390 193 373 189 L372 197 Q389 202 405 203 Z"/>
+                <!-- cabeza inclinada hacia él + peinado -->
+                <circle class="figura" cx="408" cy="159" r="12"/>
+                <path class="cabello" d="M397 158 q3 -15 22 -7 q-6 -5 -14 -3 q-7 1 -8 10 Z"/>
+                <circle class="cabello" cx="420" cy="153" r="6"/>
+              </g>
+
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="relato">
+        <p>Como en un hermoso cuento de hadas, Sara Valentina comienza un nuevo capítulo de su historia.</p>
+        <p>Quince años de sueños, risas, ilusiones y momentos que han hecho florecer su vida como un hermoso jardín.</p>
+        <p>Entre rosas, alegrías y personas que ama, celebrará una noche que quedará para siempre en su corazón.</p>
+        <p>Te invitamos a ser parte de este mágico sueño y a hacer de esta noche un recuerdo para toda la vida. <span class="rosa-cierre">🌹</span></p>
+      </div>
+
+      <!-- Foto opcional de los bailarines (aparece si existe el archivo) -->
+      <figure class="fotoBailarines" id="fotoBailarines" hidden>
+        <div class="marcoFoto">
+          <img id="imgBailarines" alt="Los bailarines de los 15 de Sara Valentina" />
+        </div>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ===== DETALLES / CUENTA REGRESIVA ===== -->
+  <section class="bloque" id="detalles">
+    <div class="tarjeta">
+      <div class="subtitulo">Marca la fecha</div>
+      <h2>Cuenta Regresiva</h2>
+      <svg class="filigrana" viewBox="0 0 150 16" aria-hidden="true">
+        <path d="M2 8 H55" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M95 8 H148" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M60 8 Q66 2 72 8 Q66 14 60 8 Z" fill="currentColor" opacity=".65"/>
+        <path d="M90 8 Q84 2 78 8 Q84 14 90 8 Z" fill="currentColor" opacity=".65"/>
+        <circle cx="75" cy="8" r="3" fill="currentColor"/>
+      </svg>
+      <div class="cuenta-regresiva" id="countdown">
+        <div class="cr-box"><div class="cr-num" id="cd-dias">--</div><div class="cr-lbl">Días</div></div>
+        <div class="cr-box"><div class="cr-num" id="cd-horas">--</div><div class="cr-lbl">Horas</div></div>
+        <div class="cr-box"><div class="cr-num" id="cd-min">--</div><div class="cr-lbl">Minutos</div></div>
+        <div class="cr-box"><div class="cr-num" id="cd-seg">--</div><div class="cr-lbl">Segundos</div></div>
+      </div>
+      <p class="cr-msg" id="cd-msg">Cada segundo nos acerca a la gran celebración.</p>
+
+      <div class="evento" style="margin-top:28px">
+        <div class="fechaHora">
+          <div class="fh"><div class="k">Fecha</div><div class="v" id="detFecha">00 · 00 · 0000</div></div>
+          <div class="divisorV"></div>
+          <div class="fh"><div class="k">Hora</div><div class="v" id="detHora">0:00 p.m.</div></div>
+        </div>
+        <div class="dresscode">
+          <span class="dc" id="detDress">Código de vestimenta</span>
+          <p class="dc-nota" id="detDressNota" style="display:none"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RSVP ===== -->
+  <section class="bloque" id="rsvp">
+    <div class="tarjeta">
+      <div class="subtitulo">Tu presencia es muy importante</div>
+      <h2>Confirma tu Asistencia</h2>
+      <svg class="filigrana" viewBox="0 0 150 16" aria-hidden="true">
+        <path d="M2 8 H55" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M95 8 H148" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M60 8 Q66 2 72 8 Q66 14 60 8 Z" fill="currentColor" opacity=".65"/>
+        <path d="M90 8 Q84 2 78 8 Q84 14 90 8 Z" fill="currentColor" opacity=".65"/>
+        <circle cx="75" cy="8" r="3" fill="currentColor"/>
+      </svg>
+      <p class="intro" id="rsvpCargando">Cargando tu invitación…</p>
+
+      <div id="rsvpSinEnlace" hidden>
+        <p class="intro">Esta invitación es <b>personal</b> 💌. Para confirmar tu asistencia y ver tus pases, abre el <b>enlace</b> que te enviamos por WhatsApp.</p>
+      </div>
+
+      <div id="rsvpConEnlace" hidden>
+        <p class="intro" id="invSaludo"></p>
+        <div class="pases-box">
+          <div class="pases-num" id="invPasesNum">0</div>
+          <div class="pases-lbl" id="invPasesLbl">pases reservados para ti</div>
+        </div>
+
+        <div id="invForm">
+          <label>¿Podrás asistir?</label>
+          <div class="radiofila">
+            <label class="radio-op"><input type="radio" name="invAsiste" value="si" checked><span>✓ Sí, asistiré</span></label>
+            <label class="radio-op"><input type="radio" name="invAsiste" value="no"><span>✗ No podré</span></label>
+          </div>
+
+          <label for="invComent">Mensaje (opcional)</label>
+          <textarea id="invComent" placeholder="Una canción que quieras escuchar, algún detalle…"></textarea>
+
+          <button type="button" class="btn full" id="btnInvConfirmar">Confirmar asistencia</button>
+        </div>
+
+        <div class="ok" id="invOk"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FELICITACIONES ===== -->
+  <section class="bloque" id="felicitaciones">
+    <div class="tarjeta">
+      <div class="subtitulo">Libro de firmas</div>
+      <h2>Déjame tu felicitación</h2>
+      <svg class="filigrana" viewBox="0 0 150 16" aria-hidden="true">
+        <path d="M2 8 H55" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M95 8 H148" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M60 8 Q66 2 72 8 Q66 14 60 8 Z" fill="currentColor" opacity=".65"/>
+        <path d="M90 8 Q84 2 78 8 Q84 14 90 8 Z" fill="currentColor" opacity=".65"/>
+        <circle cx="75" cy="8" r="3" fill="currentColor"/>
+      </svg>
+      <p class="intro">Escríbeme unas palabras bonitas. Las guardaré como se guarda una rosa entre las páginas de un libro.</p>
+
+      <form id="formFelic" novalidate>
+        <label for="nombre">Tu nombre</label>
+        <input type="text" id="nombre" name="nombre" placeholder="¿Quién me escribe?" required autocomplete="name" />
+
+        <label for="mensaje">Tu mensaje</label>
+        <textarea id="mensaje" name="mensaje" placeholder="Escribe aquí tu felicitación…" required></textarea>
+
+        <label for="felicFoto">Una foto junto a tu mensaje (opcional)</label>
+        <input type="file" id="felicFoto" accept="image/*" />
+
+        <button type="submit" class="btn full" id="btnEnviar">Enviar felicitación</button>
+        <p class="nota">Tu mensaje quedará guardado en el libro de felicitaciones de Sara.</p>
+      </form>
+
+      <div class="ok" id="okMsg">Gracias por tus palabras. Sara las recibirá con mucho cariño. 💌</div>
+
+      <div class="lista" id="listaFelic"><p class="galeria-vacia" id="felicVacia">Sé el primero en dejar una felicitación.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== GALERÍA ===== -->
+  <section class="bloque" id="galeria">
+    <div class="tarjeta">
+      <div class="subtitulo">Momentos para recordar</div>
+      <h2>Galería</h2>
+      <svg class="filigrana" viewBox="0 0 150 16" aria-hidden="true">
+        <path d="M2 8 H55" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M95 8 H148" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M60 8 Q66 2 72 8 Q66 14 60 8 Z" fill="currentColor" opacity=".65"/>
+        <path d="M90 8 Q84 2 78 8 Q84 14 90 8 Z" fill="currentColor" opacity=".65"/>
+        <circle cx="75" cy="8" r="3" fill="currentColor"/>
+      </svg>
+      <p class="intro">Revive los mejores momentos y comparte los tuyos.</p>
+
+      <div class="subir-zona">
+        <p class="nota" style="margin:0 0 14px; font-size:.95rem">¿Estuviste en la fiesta? Comparte tus fotos y videos 💛</p>
+        <input type="text" id="galeriaNombre" placeholder="Tu nombre (opcional)" autocomplete="name" />
+        <input type="file" id="galeriaFile" accept="image/*,video/*" multiple />
+        <input type="file" id="galeriaGrabar" accept="video/*" capture="environment" />
+        <div class="subir-botones">
+          <label for="galeriaFile" class="btn oro" style="cursor:pointer">📷 Elegir fotos o videos</label>
+          <label for="galeriaGrabar" class="btn linea" style="cursor:pointer">🎥 Grabar un video</label>
+        </div>
+        <div class="previsualizacion" id="previsualizacion"></div>
+        <button type="button" class="btn full" id="btnSubir" style="display:none; margin-top:6px">Subir archivos</button>
+        <div class="barra-prog" id="barraProg"><i id="barraProgFill"></i></div>
+      </div>
+
+      <div class="galeria-grid" id="galeriaGrid"></div>
+      <p class="galeria-vacia" id="galeriaVacia">Aún no hay fotos. ¡Sé el primero en compartir!</p>
+    </div>
+  </section>
+
+  <!-- ===== UBICACIÓN ===== -->
+  <section class="bloque" id="ubicacion">
+    <div class="tarjeta">
+      <div class="subtitulo">El castillo nos espera</div>
+      <h2>¿Dónde será?</h2>
+      <svg class="filigrana" viewBox="0 0 150 16" aria-hidden="true">
+        <path d="M2 8 H55" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M95 8 H148" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M60 8 Q66 2 72 8 Q66 14 60 8 Z" fill="currentColor" opacity=".65"/>
+        <path d="M90 8 Q84 2 78 8 Q84 14 90 8 Z" fill="currentColor" opacity=".65"/>
+        <circle cx="75" cy="8" r="3" fill="currentColor"/>
+      </svg>
+
+      <div class="evento">
+        <div class="lugar" id="lugarNombre">Salón de eventos</div>
+        <div class="dir" id="lugarDir">Dirección del evento aquí</div>
+        <div class="fechaHora">
+          <div class="fh"><div class="k">Fecha</div><div class="v" id="evFecha">00 · 00 · 0000</div></div>
+          <div class="divisorV"></div>
+          <div class="fh"><div class="k">Hora</div><div class="v" id="evHora">0:00 p.m.</div></div>
+        </div>
+      </div>
+
+      <div class="mapa">
+        <iframe id="mapaFrame" title="Mapa del lugar del evento"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <a class="btn full" id="linkMapa" target="_blank" rel="noopener">Abrir en Google Maps</a>
+    </div>
+  </section>
+
+  <!-- ===== REGALOS ===== -->
+  <section class="bloque" id="regalos">
+    <div class="tarjeta">
+      <div class="subtitulo">Si deseas tener un detalle</div>
+      <h2>Lluvia de regalos</h2>
+      <svg class="filigrana" viewBox="0 0 150 16" aria-hidden="true">
+        <path d="M2 8 H55" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M95 8 H148" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M60 8 Q66 2 72 8 Q66 14 60 8 Z" fill="currentColor" opacity=".65"/>
+        <path d="M90 8 Q84 2 78 8 Q84 14 90 8 Z" fill="currentColor" opacity=".65"/>
+        <circle cx="75" cy="8" r="3" fill="currentColor"/>
+      </svg>
+      <p class="intro">Tu presencia es mi mejor regalo. Pero si quieres tener un detalle conmigo, aquí tienes varias opciones. 💛</p>
+
+      <div class="regalo" id="rgCuenta">
+        <div class="tit">Transferencia bancaria</div>
+        <div id="rgBanco" style="color:var(--textoSuave); font-style:italic; margin-bottom:2px">Banco</div>
+        <div id="rgTipo" style="color:var(--textoSuave); font-style:italic; margin-bottom:2px"></div>
+        <div class="cuenta" id="numCuenta">000-000000-00</div>
+        <div class="titular">A nombre de <span id="titularCuenta">Nombre del titular</span></div>
+        <div class="titular" id="rgRutWrap" style="display:none">RUT <span id="rgRut"></span></div>
+        <div class="titular" id="rgCorreoWrap" style="display:none"><span id="rgCorreo"></span></div>
+        <button class="btn linea" type="button" id="btnCopiar" style="margin-top:16px">Copiar datos</button>
+      </div>
+
+      <div class="regalo" id="rgZelle" style="display:none">
+        <div class="tit">Zelle</div>
+        <div class="cripto" id="zelleCorreo"></div>
+        <div class="titular" id="zelleTitularWrap" style="display:none">A nombre de <span id="zelleTitular"></span></div>
+        <button class="btn linea" type="button" id="btnCopiarZelle" style="margin-top:14px">Copiar correo</button>
+      </div>
+
+      <div class="regalo" id="rgQR" style="display:none">
+        <div class="tit">Código QR de pago</div>
+        <img class="qr-img" id="qrImg" alt="Código QR para pagar" />
+        <p class="nota">Escanea con tu app de banco o billetera.</p>
+      </div>
+
+      <div class="regalo" id="rgBinance" style="display:none">
+        <div class="tit">Binance Pay · USDT</div>
+        <div class="nota" id="binanceRed" style="margin-bottom:6px"></div>
+        <div class="cripto" id="binanceId"></div>
+        <button class="btn linea" type="button" id="btnCopiarBin">Copiar</button>
+      </div>
+
+      <div class="regalo" id="rgTienda" style="display:none">
+        <div class="tit">Lista de regalos</div>
+        <p class="intro" style="margin:6px 0 18px">Elige un detalle de mi lista de deseos.</p>
+        <a class="btn oro" id="tiendaLink" target="_blank" rel="noopener">Ver lista de regalos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section class="bloque" id="contacto">
+    <div class="tarjeta">
+      <div class="subtitulo">¿Dudas? Escríbeme</div>
+      <h2>Contacto</h2>
+      <svg class="filigrana" viewBox="0 0 150 16" aria-hidden="true">
+        <path d="M2 8 H55" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M95 8 H148" stroke="currentColor" stroke-width="1" fill="none"/>
+        <path d="M60 8 Q66 2 72 8 Q66 14 60 8 Z" fill="currentColor" opacity=".65"/>
+        <path d="M90 8 Q84 2 78 8 Q84 14 90 8 Z" fill="currentColor" opacity=".65"/>
+        <circle cx="75" cy="8" r="3" fill="currentColor"/>
+      </svg>
+      <p class="intro">Para cualquier pregunta sobre la celebración, con gusto te ayudo.</p>
+      <a class="btn full" id="btnWhatsappInline" target="_blank" rel="noopener" style="background:#25D366; color:#fff">
+        Escríbeme por WhatsApp
+      </a>
+      <div class="redes" id="redes"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fnombre script">Sara Valentina</div>
+    <p>Mis 15 Años · Gracias por acompañarme</p>
+  </footer>
+
+  <!-- Botones flotantes -->
+  <a class="flotante fab-wa" id="fabWhatsapp" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+  </a>
+  <button class="flotante fab-music" id="fabMusic" aria-label="Música" title="Música" style="display:none">
+    <svg viewBox="0 0 24 24" id="iconMusicOff"><path d="M12 3v10.55A4 4 0 108 17V7h6V3h-2zm-2 0H8v2h2V3z"/></svg>
+  </button>
+
+  <!-- Visor de fotos -->
+  <div class="lightbox" id="lightbox">
+    <button class="cerrar" id="lightboxCerrar" aria-label="Cerrar">&times;</button>
+    <div id="lightboxCont"></div>
+  </div>
+
+</div>
+
+<script>
+/* ==========================================================
+   CONFIGURACIÓN — edita solo este bloque
+   ========================================================== */
+const CONFIG = {
+  /* La fiesta fue el 17-10-2026: se retiraron los datos de la familia (dirección, cuenta, RUT, correos y teléfono).
+     Con esos campos vacíos, las secciones de ubicación, regalos y contacto no se muestran. */
+  /* ====== SUPABASE (ya configurado — no lo cambies) ====== */
+  supabaseUrl: "https://fqajmcvrijjthbgqhpgl.supabase.co",
+  supabaseKey: "sb_publishable_VgfrzNKCje9xD4pkYXjmDA_jeabiZA1",
+
+  /* ====== EVENTO ====== */
+  lugar:   "",
+  direccion: "",
+  fecha:   "Sábado 17 de Octubre, 2026",
+  hora:    "7:30 p.m.",
+  // Fecha y hora EXACTA para la cuenta regresiva (AÑO-MES-DÍAThora:min:seg)
+  fechaISO: "2026-10-17T19:30:00",
+  codigoVestimenta: "Etiqueta rigurosa · Elegante",
+  coloresReservados: "dorado, amarillo, rojo y vino, en todas sus tonalidades",
+  // Dirección tal cual la buscarías en Google Maps
+  mapaQuery: "",
+
+  /* ====== FOTOS (nombre del archivo en la carpeta, o "" para nada) ====== */
+  fotoPortada: "",                     // ej. "sara.jpg" — foto de la homenajeada en la portada
+  imagenBailarines: "",                // (obsoleto: el vals ahora usa una imagen fija)
+
+  /* ====== REGALOS ====== */
+  numeroCuenta:  "",
+  bancoNombre:   "",
+  tipoCuenta:    "",
+  titularCuenta: "",
+  rutTitular:    "",
+  correoTitular: "",
+  zelleCorreo:   "",   // Zelle (correo)
+  zelleTitular:  "",                          // opcional: nombre del titular de Zelle
+  qrPago:        "",                   // ej. "qr.png" — imagen del QR en la carpeta
+  binanceId:     "",                   // Binance Pay ID o dirección USDT
+  binanceRed:    "USDT · red BEP20 / TRC20",
+  tiendaRegalosUrl: "",                // enlace a lista de regalos o tienda
+
+  /* ====== CONTACTO ====== */
+  whatsapp:    "",          // número con código de país, SIN el +
+  whatsappMsg: "¡Hola! Quiero confirmar mi asistencia a los 15 de Sara Valentina 🎉",
+  instagram:   "",                     // usuario sin @  (vacío = no se muestra)
+  facebook:    "",                     // usuario o URL
+  tiktok:      "",                     // usuario sin @
+
+  /* ====== MÚSICA (archivo de audio en la carpeta, o "") ====== */
+  musica: "musica.mp3?v=3",            // música de fondo (flauta, cuerdas y piano romántico de uso libre)
+
+  /* ====== EMAIL opcional (Formspree) para avisos ====== */
+  formspreeID: "",                     // opcional: si lo pones, te llegan avisos por correo
+
+  /* ====== Tema inicial: "rosa" | "azul" | "dorado" ====== */
+  temaInicial: "rosa"
+};
+
+/* ==========================================================
+   TEMAS PASTEL — La Bella y la Bestia
+   ========================================================== */
+const TEMAS = {
+  rosa: {
+    nombre:'Real Dorado',
+    vars:{
+      '--fondoA':'#f8efd6', '--fondoB':'#efe0bd',
+      '--principal':'#a97f22', '--secundario':'#2a3f7e', '--acento':'#f3e2b6',
+      '--oro':'#bd942f', '--rojo':'#c0283f', '--rojoOsc':'#8c1a2c',
+      '--texto':'#3a2a0e', '--textoSuave':'#5d4820',
+      '--tarjeta':'#fffdf5', '--borde':'#e6cd94',
+      '--btnText':'#ffffff',
+      '--gradTitulo':'linear-gradient(135deg,#bd942f 0%,#8a6a1c 45%,#c0283f 100%)',
+      '--gradBoton':'linear-gradient(135deg,#33498f 0%,#22315f 100%)',
+      '--gradOro':'linear-gradient(135deg,#e0bc5f 0%,#bd942f 100%)',
+      '--sombra':'0 14px 44px rgba(120,90,25,.24)',
+      '--sombraSuave':'0 5px 18px rgba(120,90,25,.16)'
+    },
+    petalos:['#c0283f','#bd942f','#2a3f7e','#e6cd94','#8a6a1c']
+  },
+  azul: {
+    nombre:'Real Azul',
+    vars:{
+      '--fondoA':'#e6ecf8', '--fondoB':'#d0dcf1',
+      '--principal':'#26386f', '--secundario':'#b58f2c', '--acento':'#dde5f4',
+      '--oro':'#bd942f', '--rojo':'#c0283f', '--rojoOsc':'#8c1a2c',
+      '--texto':'#161f38', '--textoSuave':'#30436b',
+      '--tarjeta':'#f8fbff', '--borde':'#c1d1ea',
+      '--btnText':'#ffffff',
+      '--gradTitulo':'linear-gradient(135deg,#2a3f7e 0%,#3a56a0 45%,#bd942f 100%)',
+      '--gradBoton':'linear-gradient(135deg,#33498f 0%,#1e2c5c 100%)',
+      '--gradOro':'linear-gradient(135deg,#e0bc5f 0%,#bd942f 100%)',
+      '--sombra':'0 14px 44px rgba(25,45,100,.24)',
+      '--sombraSuave':'0 5px 18px rgba(25,45,100,.16)'
+    },
+    petalos:['#2a3f7e','#bd942f','#c0283f','#d0dcf1','#3a56a0']
+  },
+  dorado: {
+    nombre:'Real Rojo',
+    vars:{
+      '--fondoA':'#f8e7dd', '--fondoB':'#f0d0c2',
+      '--principal':'#a11f34', '--secundario':'#b58f2c', '--acento':'#f5ddd0',
+      '--oro':'#bd942f', '--rojo':'#c0283f', '--rojoOsc':'#8c1a2c',
+      '--texto':'#3c1416', '--textoSuave':'#67282b',
+      '--tarjeta':'#fffbf8', '--borde':'#eac6ba',
+      '--btnText':'#ffffff',
+      '--gradTitulo':'linear-gradient(135deg,#a11f34 0%,#7d1a3a 45%,#bd942f 100%)',
+      '--gradBoton':'linear-gradient(135deg,#b3253c 0%,#821b2c 100%)',
+      '--gradOro':'linear-gradient(135deg,#e0bc5f 0%,#bd942f 100%)',
+      '--sombra':'0 14px 44px rgba(130,30,45,.24)',
+      '--sombraSuave':'0 5px 18px rgba(130,30,45,.16)'
+    },
+    petalos:['#a11f34','#bd942f','#c0283f','#f0d0c2','#7d1a3a']
+  }
+};
+
+let petalColores = TEMAS.rosa.petalos;
+let petalos = [], chispas = [], globos = [], corazones = [], estrellas = [];
+
+function aplicarTema(id, guardar){
+  const t = TEMAS[id]; if(!t) return;
+  const r = document.documentElement;
+  for(const k in t.vars) r.style.setProperty(k, t.vars[k]);
+  petalColores = t.petalos;
+  document.querySelectorAll('.temas button').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.tema === id)));
+  if(guardar){
+    try{ localStorage.setItem('tema', id); }catch(e){}
+    const u = new URL(location); u.searchParams.set('tema', id);
+    history.replaceState(null,'',u);
+  }
+}
+
+document.querySelectorAll('.temas button').forEach(b =>
+  b.addEventListener('click', () => aplicarTema(b.dataset.tema, true)));
+
+/* ==========================================================
+   APLICAR CONFIGURACIÓN
+   ========================================================== */
+const $ = id => document.getElementById(id);
+
+$('lugarNombre').textContent   = CONFIG.lugar;
+$('lugarDir').textContent      = CONFIG.direccion;
+$('evFecha').textContent       = CONFIG.fecha;
+$('evHora').textContent        = CONFIG.hora;
+$('detFecha').textContent      = CONFIG.fecha;
+$('detHora').textContent       = CONFIG.hora;
+$('detDress').textContent      = CONFIG.codigoVestimenta;
+$('numCuenta').textContent     = CONFIG.numeroCuenta;
+$('titularCuenta').textContent = CONFIG.titularCuenta;
+$('rgBanco').textContent       = CONFIG.bancoNombre;
+if(CONFIG.tipoCuenta) $('rgTipo').textContent = CONFIG.tipoCuenta;
+if(CONFIG.rutTitular){ $('rgRut').textContent = CONFIG.rutTitular; $('rgRutWrap').style.display=''; }
+if(CONFIG.correoTitular){ $('rgCorreo').textContent = CONFIG.correoTitular; $('rgCorreoWrap').style.display=''; }
+if(CONFIG.coloresReservados){
+  $('detDressNota').textContent = '🎨 Colores reservados para la quinceañera: ' + CONFIG.coloresReservados + '.';
+  $('detDressNota').style.display = '';
+}
+
+if(CONFIG.mapaQuery){
+  const q = encodeURIComponent(CONFIG.mapaQuery);
+  $('mapaFrame').src = `https://www.google.com/maps?q=${q}&output=embed`;
+  $('linkMapa').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+}
+
+/* Regalos opcionales */
+if(CONFIG.zelleCorreo){
+  $('zelleCorreo').textContent = CONFIG.zelleCorreo;
+  if(CONFIG.zelleTitular){ $('zelleTitular').textContent = CONFIG.zelleTitular; $('zelleTitularWrap').style.display=''; }
+  $('rgZelle').style.display = '';
+}
+if(CONFIG.qrPago){ $('qrImg').src = CONFIG.qrPago; $('rgQR').style.display = ''; }
+if(CONFIG.binanceId){
+  $('binanceId').textContent = CONFIG.binanceId;
+  $('binanceRed').textContent = CONFIG.binanceRed || '';
+  $('rgBinance').style.display = '';
+}
+if(CONFIG.tiendaRegalosUrl){ $('tiendaLink').href = CONFIG.tiendaRegalosUrl; $('rgTienda').style.display = ''; }
+
+/* WhatsApp */
+const waNum = (CONFIG.whatsapp || '').replace(/[^0-9]/g,'');
+const waHref = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(CONFIG.whatsappMsg || '');
+if(waNum && !/[Xx]/.test(CONFIG.whatsapp)){
+  $('fabWhatsapp').href = waHref;
+  $('btnWhatsappInline').href = waHref;
+}else{
+  $('fabWhatsapp').style.display = 'none';
+  $('btnWhatsappInline').style.display = 'none';
+}
+
+/* Sin datos, la sección no se muestra */
+if(!CONFIG.direccion) $('ubicacion').style.display = 'none';
+if(!CONFIG.numeroCuenta) $('rgCuenta').style.display = 'none';
+if(!CONFIG.numeroCuenta && !CONFIG.zelleCorreo && !CONFIG.qrPago && !CONFIG.binanceId && !CONFIG.tiendaRegalosUrl) $('regalos').style.display = 'none';
+if(!waNum && !CONFIG.instagram && !CONFIG.facebook && !CONFIG.tiktok) $('contacto').style.display = 'none';
+
+/* Redes sociales */
+(function(){
+  const cont = $('redes');
+  const iconos = {
+    instagram:'<svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.6.2 1 .46 1.4.87.4.4.67.8.87 1.4.17.4.36 1 .42 2.2.07 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.2.6-.46 1-.87 1.4-.4.4-.8.67-1.4.87-.4.17-1 .36-2.2.42-1.3.07-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42-.6-.2-1-.46-1.4-.87-.4-.4-.67-.8-.87-1.4-.17-.4-.36-1-.42-2.2-.07-1.3-.07-1.7-.07-4.9s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.2-.6.46-1 .87-1.4.4-.4.8-.67 1.4-.87.4-.17 1-.36 2.2-.42 1.3-.07 1.7-.07 4.9-.07m0 3.55a6.25 6.25 0 100 12.5 6.25 6.25 0 000-12.5m0 10.31a4.06 4.06 0 110-8.12 4.06 4.06 0 010 8.12M18.9 5.55a1.46 1.46 0 11-2.92 0 1.46 1.46 0 012.92 0"/></svg>',
+    facebook:'<svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12"/></svg>',
+    tiktok:'<svg viewBox="0 0 24 24"><path d="M16.6 5.82a4.28 4.28 0 01-1.05-2.82h-3.1v12.4a2.42 2.42 0 11-2.42-2.42c.14 0 .28.01.42.04v-3.15a5.6 5.6 0 00-.42-.02 5.57 5.57 0 105.57 5.57V9.01a7.35 7.35 0 004.3 1.38V7.28a4.28 4.28 0 01-3.3-1.46"/></svg>'
+  };
+  const add = (url,key) => { const a=document.createElement('a'); a.className='red'; a.href=url; a.target='_blank'; a.rel='noopener'; a.setAttribute('aria-label',key); a.innerHTML=iconos[key]; cont.appendChild(a); };
+  if(CONFIG.instagram) add('https://instagram.com/'+CONFIG.instagram.replace('@',''),'instagram');
+  if(CONFIG.facebook)  add(/^https?:/.test(CONFIG.facebook)?CONFIG.facebook:'https://facebook.com/'+CONFIG.facebook,'facebook');
+  if(CONFIG.tiktok)    add('https://tiktok.com/@'+CONFIG.tiktok.replace('@',''),'tiktok');
+})();
+
+/* Foto de portada opcional (si existe, oculta la rosa) */
+if(CONFIG.fotoPortada){
+  const fp=$('fotoPortada'), ip=$('imgPortada'), rosa=document.querySelector('.rosa-real');
+  ip.onload  = () => { if(rosa) rosa.style.display='none'; fp.hidden=false; };
+  ip.onerror = () => { fp.hidden=true; };
+  ip.src = CONFIG.fotoPortada;
+}
+
+/* foto de los bailarines: si el archivo existe, reemplaza al dibujo */
+const rutaFoto = (CONFIG.imagenBailarines || '').trim();
+if(rutaFoto){
+  const fig = $('fotoBailarines'), img = $('imgBailarines'), esc = document.querySelector('.ballroom');
+  img.onload  = () => { if(esc) esc.style.display = 'none'; fig.hidden = false; };
+  img.onerror = () => { fig.hidden = true; };   // no hay foto → se queda el dibujo animado
+  img.src = rutaFoto;
+}
+
+/* esquinas doradas en cada tarjeta */
+const ESQUINA = `<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.1">
+  <path d="M1 12 C1 5 5 1 12 1"/><path d="M1 20 C1 9 9 1 20 1" opacity=".5"/>
+  <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>`;
+document.querySelectorAll('.tarjeta').forEach(card => {
+  ['tl','tr','bl','br'].forEach(pos => {
+    const d = document.createElement('div');
+    d.className = 'esquina ' + pos; d.innerHTML = ESQUINA;
+    card.appendChild(d);
+  });
+});
+
+/* tema inicial: ?tema= > guardado > CONFIG */
+const temaURL = new URLSearchParams(location.search).get('tema');
+let temaGuardado = null;
+try{ temaGuardado = localStorage.getItem('tema'); }catch(e){}
+aplicarTema(temaURL || temaGuardado || CONFIG.temaInicial, false);
+
+/* ==========================================================
+   SUPABASE + DATOS
+   ========================================================== */
+const sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey);
+const escapeHTML = s => String(s).replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function avisoEmail(asunto, datos){
+  if(!CONFIG.formspreeID) return;
+  try{ await fetch('https://formspree.io/f/'+CONFIG.formspreeID,{method:'POST',
+    headers:{'Accept':'application/json','Content-Type':'application/json'},
+    body:JSON.stringify({_subject:asunto, ...datos})}); }catch(e){}
+}
+
+/* Comprime imágenes en el navegador antes de subir (ahorra espacio y datos) */
+function comprimirImagen(file, maxLado = 1600, calidad = 0.82){
+  return new Promise(resolve => {
+    if(!file.type.startsWith('image/') || file.type === 'image/gif'){ resolve(file); return; }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let w = img.naturalWidth, h = img.naturalHeight;
+      if(w > maxLado || h > maxLado){
+        if(w >= h){ h = Math.round(h * maxLado / w); w = maxLado; }
+        else { w = Math.round(w * maxLado / h); h = maxLado; }
+      }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      c.toBlob(blob => resolve(blob && blob.size < file.size ? blob : file), 'image/jpeg', calidad);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
+}
+
+async function subirArchivo(file, carpeta){
+  const esImagen = file.type.startsWith('image/') && file.type !== 'image/gif';
+  const datos = esImagen ? await comprimirImagen(file) : file;
+  const comprimida = esImagen && datos !== file;        // se convirtió a jpeg
+  const ext = comprimida ? 'jpg' : ((file.name.split('.').pop() || 'dat').toLowerCase());
+  const contentType = comprimida ? 'image/jpeg' : (file.type || undefined);
+  const path = carpeta + '/' + Date.now() + '-' + Math.random().toString(36).slice(2,8) + '.' + ext;
+  const { error } = await sb.storage.from('galeria').upload(path, datos, { cacheControl:'31536000', upsert:false, contentType });
+  if(error) throw error;
+  const { data } = sb.storage.from('galeria').getPublicUrl(path);
+  return { url: data.publicUrl, path, tipo: file.type.startsWith('video') ? 'video' : 'foto' };
+}
+
+/* ---------- FELICITACIONES ---------- */
+const form = $('formFelic'), okMsg = $('okMsg');
+
+async function cargarFelic(){
+  const lista = $('listaFelic'), vacia = $('felicVacia');
+  const { data, error } = await sb.from('felicitaciones').select('*').order('created_at',{ascending:false});
+  if(error) return;
+  if(!data || !data.length){ if(vacia) vacia.style.display=''; return; }
+  lista.innerHTML = '';
+  data.forEach(f => {
+    const div = document.createElement('div');
+    div.className = 'felic';
+    div.innerHTML = `<div class="de">${escapeHTML(f.nombre)}</div>
+      <div class="msg">“${escapeHTML(f.mensaje)}”</div>` +
+      (f.foto_url ? `<img class="felic-foto" src="${f.foto_url}" alt="foto de ${escapeHTML(f.nombre)}" loading="lazy">` : '');
+    lista.appendChild(div);
+  });
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const nombre = $('nombre').value.trim(), mensaje = $('mensaje').value.trim();
+  if(!nombre || !mensaje){ form.reportValidity(); return; }
+  const btn = $('btnEnviar'); btn.disabled = true; btn.textContent = 'Enviando…';
+  try{
+    let foto_url = null;
+    const fileI = $('felicFoto');
+    if(fileI.files && fileI.files[0]) foto_url = (await subirArchivo(fileI.files[0], 'felicitaciones')).url;
+    const { error } = await sb.from('felicitaciones').insert({ nombre, mensaje, foto_url });
+    if(error) throw error;
+    avisoEmail('Nueva felicitación · 15 Sara Valentina', { nombre, mensaje });
+    form.reset();
+    okMsg.style.display = 'block'; lluviaPetalos();
+    setTimeout(()=> okMsg.style.display='none', 6000);
+    cargarFelic();
+  }catch(err){ alert('No se pudo enviar: ' + (err.message||err)); }
+  btn.disabled = false; btn.textContent = 'Enviar felicitación';
+});
+
+/* ---------- RSVP POR ENLACE PERSONAL ---------- */
+const INV_TOKEN = new URLSearchParams(location.search).get('inv');
+function mostrarConfInv(inv, asiste){
+  const p = inv.pases||0;
+  $('invForm').style.display = 'none';
+  const ok = $('invOk'); ok.style.display = 'block';
+  ok.innerHTML = asiste
+    ? `¡Gracias, ${escapeHTML(inv.nombre)}! Tu asistencia quedó confirmada con <b>${p}</b> pase${p===1?'':'s'} 🎟️<br><a href="#" id="invEditar">Cambiar mi respuesta</a>`
+    : `Registramos que no podrás asistir, ${escapeHTML(inv.nombre)}. ¡Te vamos a extrañar! 💛<br><a href="#" id="invEditar">Cambiar mi respuesta</a>`;
+  const ed = $('invEditar');
+  if(ed) ed.addEventListener('click', e => { e.preventDefault(); ok.style.display='none'; $('invForm').style.display='block'; });
+}
+async function cargarInvitado(){
+  const carg = $('rsvpCargando');
+  if(!INV_TOKEN){ carg.hidden = true; $('rsvpSinEnlace').hidden = false; return; }
+  try{
+    const { data, error } = await sb.rpc('invitado_por_token', { p_token: INV_TOKEN });
+    if(error) throw error;
+    if(!data || !data.length){ carg.hidden = true; $('rsvpSinEnlace').hidden = false; return; }
+    const inv = data[0];
+    carg.hidden = true; $('rsvpConEnlace').hidden = false;
+    const p = inv.pases||0;
+    $('invSaludo').innerHTML = `Hola <b>${escapeHTML(inv.nombre)}</b>, ¡nos encantaría contar contigo! 💛`;
+    $('invPasesNum').textContent = p;
+    $('invPasesLbl').textContent = p===1 ? 'pase reservado para ti' : 'pases reservados para ti';
+    if(inv.asistira === true) mostrarConfInv(inv, true);
+    else if(inv.asistira === false) mostrarConfInv(inv, false);
+  }catch(err){ carg.hidden = true; $('rsvpSinEnlace').hidden = false; }
+}
+$('btnInvConfirmar').addEventListener('click', async () => {
+  const asiste = (document.querySelector('input[name="invAsiste"]:checked')||{}).value === 'si';
+  const comentario = $('invComent').value.trim() || null;
+  const btn = $('btnInvConfirmar'); btn.disabled = true; btn.textContent = 'Enviando…';
+  try{
+    const { data, error } = await sb.rpc('confirmar_invitado', { p_token: INV_TOKEN, p_asiste: asiste, p_comentario: comentario });
+    if(error) throw error;
+    const inv = (data && data[0]) || { nombre:'', pases:0 };
+    if(asiste) lluviaPetalos();
+    mostrarConfInv(inv, asiste);
+  }catch(err){ alert('No se pudo confirmar: ' + (err.message||err)); }
+  btn.disabled = false; btn.textContent = 'Confirmar asistencia';
+});
+cargarInvitado();
+
+/* ---------- GALERÍA: elegir/grabar + previsualización + subida ---------- */
+const galFile = $('galeriaFile'), galGrabar = $('galeriaGrabar');
+let seleccionados = [], prevUrls = [];
+
+function renderPrev(){
+  const cont = $('previsualizacion');
+  prevUrls.forEach(u => URL.revokeObjectURL(u)); prevUrls = [];
+  if(!seleccionados.length){ cont.innerHTML=''; $('btnSubir').style.display='none'; return; }
+  cont.innerHTML = seleccionados.map((f,i) => {
+    const url = URL.createObjectURL(f); prevUrls.push(url);
+    const esVideo = (f.type||'').startsWith('video');
+    const nom = (f.name && f.name.length>16) ? f.name.slice(0,13)+'…' : (f.name || (esVideo?'video':'foto'));
+    return `<figure class="prev-item">
+      ${esVideo ? `<video src="${url}" muted playsinline controls preload="metadata"></video>` : `<img src="${url}" alt="">`}
+      <button type="button" class="prev-quitar" data-quitar="${i}" aria-label="Quitar">✕</button>
+      <figcaption>${esVideo?'🎬':'📷'} ${escapeHTML(nom)}</figcaption>
+    </figure>`;
+  }).join('');
+  $('btnSubir').style.display = 'block';
+  $('btnSubir').textContent = `Subir ${seleccionados.length} archivo${seleccionados.length>1?'s':''}`;
+}
+
+function agregarArchivos(lista){
+  for(const f of lista){
+    if(!seleccionados.some(s => s.name===f.name && s.size===f.size)) seleccionados.push(f);
+  }
+  renderPrev();
+}
+galFile.addEventListener('change', () => { agregarArchivos(galFile.files); galFile.value=''; });
+galGrabar.addEventListener('change', () => { agregarArchivos(galGrabar.files); galGrabar.value=''; });
+
+$('previsualizacion').addEventListener('click', e => {
+  const b = e.target.closest('[data-quitar]'); if(!b) return;
+  seleccionados.splice(+b.dataset.quitar, 1); renderPrev();
+});
+
+$('btnSubir').addEventListener('click', async () => {
+  if(!seleccionados.length) return;
+  const nombre = $('galeriaNombre').value.trim() || null;
+  const btn = $('btnSubir'), barra = $('barraProg'), fill = $('barraProgFill');
+  const total = seleccionados.length; btn.disabled = true; barra.style.display = 'block';
+  let hechos = 0, fallos = 0;
+  for(const file of seleccionados){
+    try{
+      const r = await subirArchivo(file, 'galeria');
+      await sb.from('galeria').insert({ nombre, tipo:r.tipo, url:r.url, path:r.path });
+    }catch(err){ fallos++; console.warn('Error subiendo', file.name, err); }
+    hechos++; fill.style.width = Math.round(hechos/total*100) + '%'; btn.textContent = `Subiendo ${hechos}/${total}…`;
+  }
+  seleccionados = []; renderPrev();
+  btn.disabled = false;
+  setTimeout(()=>{ barra.style.display='none'; fill.style.width='0'; }, 900);
+  lluviaPetalos(); cargarGaleria();
+  if(fallos) alert(`Se subieron ${total-fallos} de ${total}. ${fallos} no se pudieron subir; intenta de nuevo con esos.`);
+});
+
+async function cargarGaleria(){
+  const grid = $('galeriaGrid'), vacia = $('galeriaVacia');
+  const { data, error } = await sb.from('galeria').select('*').order('created_at',{ascending:false});
+  if(error) return;
+  if(!data || !data.length){ vacia.style.display=''; grid.innerHTML=''; return; }
+  vacia.style.display='none'; grid.innerHTML='';
+  data.forEach(item => {
+    const fig = document.createElement('figure');
+    fig.innerHTML = item.tipo === 'video'
+      ? `<video src="${item.url}" muted playsinline preload="metadata"></video><span class="play">▶</span>`
+      : `<img src="${item.url}" alt="${escapeHTML(item.nombre||'foto')}" loading="lazy">`;
+    fig.addEventListener('click', () => abrirLightbox(item));
+    grid.appendChild(fig);
+  });
+}
+
+/* ---------- LIGHTBOX ---------- */
+const lb = $('lightbox'), lbCont = $('lightboxCont');
+function abrirLightbox(item){
+  lbCont.innerHTML = item.tipo==='video'
+    ? `<video src="${item.url}" controls autoplay playsinline></video>`
+    : `<img src="${item.url}" alt="">`;
+  lb.classList.add('on');
+}
+function cerrarLightbox(){ lb.classList.remove('on'); lbCont.innerHTML=''; }
+$('lightboxCerrar').addEventListener('click', cerrarLightbox);
+lb.addEventListener('click', e => { if(e.target === lb) cerrarLightbox(); });
+
+/* ---------- COPIAR ---------- */
+function copiar(btn, texto){
+  navigator.clipboard.writeText(texto).then(()=>{
+    const t = btn.textContent; btn.textContent='¡Copiado!';
+    setTimeout(()=> btn.textContent=t, 2000);
+  }).catch(()=> alert(texto));
+}
+const datosTransfer = [CONFIG.bancoNombre, CONFIG.tipoCuenta, 'N° ' + CONFIG.numeroCuenta, CONFIG.titularCuenta,
+  CONFIG.rutTitular ? ('RUT ' + CONFIG.rutTitular) : '', CONFIG.correoTitular]
+  .filter(Boolean).join('\n');
+$('btnCopiar').addEventListener('click', () => copiar($('btnCopiar'), datosTransfer));
+if(CONFIG.binanceId) $('btnCopiarBin').addEventListener('click', () => copiar($('btnCopiarBin'), CONFIG.binanceId));
+if(CONFIG.zelleCorreo) $('btnCopiarZelle').addEventListener('click', () => copiar($('btnCopiarZelle'), CONFIG.zelleCorreo));
+
+/* ---------- CUENTA REGRESIVA ---------- */
+(function(){
+  const destino = new Date(CONFIG.fechaISO).getTime();
+  if(isNaN(destino)) return;
+  const dd=$('cd-dias'), hh=$('cd-horas'), mm=$('cd-min'), ss=$('cd-seg'), msg=$('cd-msg');
+  function tick(){
+    const diff = destino - Date.now();
+    if(diff <= 0){ dd.textContent=hh.textContent=mm.textContent=ss.textContent='0';
+      msg.textContent='¡Hoy es el gran día! 🎉'; return; }
+    dd.textContent = Math.floor(diff/86400000);
+    hh.textContent = String(Math.floor(diff/3600000)%24).padStart(2,'0');
+    mm.textContent = String(Math.floor(diff/60000)%60).padStart(2,'0');
+    ss.textContent = String(Math.floor(diff/1000)%60).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+/* ---------- MÚSICA (MP3 de fondo; suena con un toque en cualquier teléfono) ---------- */
+(function(){
+  const fab = $('fabMusic');
+  if(!fab || !CONFIG.musica) return;
+  const audio = new Audio(CONFIG.musica); audio.loop = true; audio.volume = 0.6;
+  let sonando = false, lista = false;
+  // el botón aparece cuando el audio puede reproducirse
+  audio.addEventListener('canplay', () => {
+    if(lista) return; lista = true;
+    fab.style.display = 'grid'; fab.style.opacity = .6;
+  });
+  audio.addEventListener('error', () => { fab.style.display = 'none'; });
+
+  function reproducir(){ audio.play().then(()=>{ sonando=true; fab.style.opacity=1; }).catch(()=>{}); }
+  function pausar(){ audio.pause(); sonando=false; fab.style.opacity=.6; }
+
+  // el botón ♪ alterna reproducir / pausar
+  fab.addEventListener('click', () => { sonando ? pausar() : reproducir(); });
+
+  // AUTOPLAY: si el navegador lo bloquea, la música arranca con la primera
+  // interacción del usuario (toque, clic, tecla o scroll) — política de autoplay respetada
+  const EVS = ['pointerdown','touchstart','keydown','scroll'];
+  function quitar(){ EVS.forEach(ev => removeEventListener(ev, arrancar, true)); }
+  function arrancar(e){
+    if(e && e.target && (e.target === fab || (fab.contains && fab.contains(e.target)))) return; // el ♪ se gestiona solo
+    if(!sonando) reproducir();
+    quitar();
+  }
+  EVS.forEach(ev => addEventListener(ev, arrancar, { capture:true, passive:true }));
+})();
+
+/* cargar contenido inicial */
+cargarFelic();
+cargarGaleria();
+
+/* ==========================================================
+   CANVAS — pétalos de rosa y chispas doradas
+   ========================================================== */
+const canvas = $('fondo'), ctx = canvas.getContext('2d');
+let W, H;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function size(){
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+size(); addEventListener('resize', size);
+
+const rnd = (a,b) => a + Math.random()*(b-a);
+const pick = () => petalColores[Math.floor(Math.random()*petalColores.length)];
+
+// sprite de resplandor suave (pre-renderizado una sola vez = eficiente para muchas partículas)
+const glowSprite = (() => {
+  const s = 64, oc = document.createElement('canvas'); oc.width = oc.height = s;
+  const o = oc.getContext('2d');
+  const g = o.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+  g.addColorStop(0, 'rgba(255,255,255,1)');
+  g.addColorStop(.45, 'rgba(255,250,235,.42)');
+  g.addColorStop(1, 'rgba(255,250,235,0)');
+  o.fillStyle = g; o.beginPath(); o.arc(s/2, s/2, s/2, 0, Math.PI*2); o.fill();
+  return oc;
+})();
+
+// sprite de estela de estrella fugaz (cometa, pre-renderizado = eficiente para muchas)
+const cometaSprite = (() => {
+  const CW = 180, CH = 18, oc = document.createElement('canvas'); oc.width = CW; oc.height = CH;
+  const o = oc.getContext('2d');
+  const g = o.createLinearGradient(0, 0, CW, 0);
+  g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.7, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,1)');
+  o.strokeStyle = g; o.lineWidth = 3.0; o.lineCap = 'round';
+  o.beginPath(); o.moveTo(4, CH/2); o.lineTo(CW-9, CH/2); o.stroke();
+  const gg = o.createRadialGradient(CW-9, CH/2, 0, CW-9, CH/2, 10);
+  gg.addColorStop(0, 'rgba(255,255,255,1)'); gg.addColorStop(.5, 'rgba(255,255,255,.75)'); gg.addColorStop(1, 'rgba(255,255,255,0)');
+  o.fillStyle = gg; o.beginPath(); o.arc(CW-9, CH/2, 9, 0, Math.PI*2); o.fill();
+  return oc;
+})();
+
+// ---------- ESTRELLAS: titileo suave y elegante, con comportamientos variados ----------
+const DEST = [[255,255,255],[250,251,255],[255,253,248]]; // blanco puro (+ blanco frío/cálido levísimo de acento)
+function colorEstrella(){
+  const r = Math.random();
+  if(r < 0.88) return DEST[0];   // blanco puro (casi todas)
+  if(r < 0.95) return DEST[1];   // blanco frío levísimo
+  return DEST[2];                // blanco cálido levísimo
+}
+for(let i = 0; i < 170; i++){
+  const lento = Math.random() < 0.5;                    // mitad titileo lento, mitad más marcado
+  const ang = rnd(0, Math.PI*2), sp = rnd(.006, .05);  // deriva muy sutil
+  estrellas.push({
+    x: rnd(0,W), y: rnd(0,H), r: rnd(2.0, 6.0),         // menos estrellas (mitad), más grandes
+    col: colorEstrella(), fase: rnd(0, Math.PI*2),
+    vel: lento ? rnd(.01, .022) : rnd(.03, .055),       // titileo con velocidades variadas
+    base: rnd(.45, .62), amp: rnd(.32, .48),            // base más alta = más blancas y luminosas
+    vx: Math.cos(ang)*sp, vy: Math.sin(ang)*sp
+  });
+}
+
+// ---------- ESCARCHA BLANCA BRILLANTE: glitter fino que cubre ~70% del fondo ----------
+const ESC = [[255,255,255],[250,250,255],[255,253,246]]; // blanco puro brillante
+const escarcha = [];
+for(let i = 0; i < 650; i++){
+  const casiFija = Math.random() < 0.55;                // 55% casi estáticas · 45% deriva muy lenta
+  const ang = rnd(0, Math.PI*2), sp = casiFija ? rnd(0, .015) : rnd(.02, .09);
+  escarcha.push({
+    x: rnd(0,W), y: rnd(0,H), r: rnd(.5, 2.9),          // muchísimas partículas = escarcha por casi todo el fondo
+    col: ESC[Math.floor(Math.random()*ESC.length)],
+    op: rnd(.45, 1.0), brilla: Math.random() < 0.55,    // blanca brillante y densa (~70% del fondo)
+    fase: rnd(0, Math.PI*2), vel: rnd(.01, .032),
+    vx: Math.cos(ang)*sp, vy: Math.sin(ang)*sp
+  });
+}
+
+// ---------- ESTRELLAS FUGACES: aparecen ocasionales y aleatorias ----------
+let fugaces = [];
+function lanzarFugaz(){
+  // LLUVIA DE ESTRELLAS densa: caen desde arriba en diagonal, apareciendo en muchas zonas
+  const x = rnd(-W*.15, W);
+  const y = rnd(-80, H*.5);                   // más zonas de aparición = lluvia más densa
+  const ang = rnd(0.9, 1.18);                 // diagonal hacia abajo-derecha
+  const vel = rnd(6, 13);
+  fugaces.push({ x, y, vx: Math.cos(ang)*vel, vy: Math.sin(ang)*vel,
+    largo: rnd(70, 190), r: rnd(1.6, 3.6), vida: 1 });
+}
+function programarFugaz(){
+  setTimeout(() => {
+    if(!reduce){
+      const n = 12 + Math.floor(Math.random()*9);  // 12 a 20 por tanda → cientos de estrellas cayendo
+      for(let i = 0; i < n; i++) lanzarFugaz();
+    }
+    programarFugaz();
+  }, rnd(120, 300));                                 // muy seguido = lluvia muy densa
+}
+
+function dibujarPetalo(p){
+  ctx.save();
+  ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+  ctx.globalAlpha = p.alpha; ctx.fillStyle = p.col;
+  ctx.beginPath();
+  ctx.moveTo(0, -p.r);
+  ctx.bezierCurveTo(p.r, -p.r, p.r, p.r*.85, 0, p.r);
+  ctx.bezierCurveTo(-p.r, p.r*.85, -p.r, -p.r, 0, -p.r);
+  ctx.fill();
+  ctx.restore();
+}
+
+function dibujarOrbe(g){
+  const a = Math.max(0, g.alpha * (0.6 + 0.4*Math.sin(g.fase)));
+  const grad = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r);
+  grad.addColorStop(0, g.col);
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = grad;
+  ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+
+function dibujarEstrella(s){
+  const tw = 0.5 + 0.5*Math.sin(s.fase);
+  const a = Math.min(1, s.base + s.amp*tw);
+  const R = s.r;
+  ctx.save();
+  // resplandor luminoso (sprite blanco)
+  ctx.globalAlpha = a * .7;
+  const d = R*8.5;
+  ctx.drawImage(glowSprite, s.x-d/2, s.y-d/2, d, d);
+  // núcleo con color (casi blanco)
+  ctx.globalAlpha = a;
+  ctx.fillStyle = `rgb(${s.col[0]},${s.col[1]},${s.col[2]})`;
+  ctx.beginPath(); ctx.arc(s.x, s.y, R*.72, 0, Math.PI*2); ctx.fill();
+  // punto blanco brillante en el centro = más luminosa
+  ctx.fillStyle = 'rgba(255,255,255,.95)';
+  ctx.beginPath(); ctx.arc(s.x, s.y, R*.38, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+
+function dibujarEscarcha(e){
+  let a = e.op;
+  if(e.brilla) a = e.op * (0.4 + 0.6*(0.5 + 0.5*Math.sin(e.fase)));  // destello lento
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.fillStyle = `rgb(${e.col[0]},${e.col[1]},${e.col[2]})`;
+  ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI*2); ctx.fill();
+  // micro-destello en las que brillan y son algo más grandes
+  if(e.brilla && e.r > 1.2 && a > .55){
+    ctx.globalAlpha = (a - .55) * 1.6;
+    ctx.strokeStyle = `rgb(${e.col[0]},${e.col[1]},${e.col[2]})`;
+    ctx.lineWidth = .7; ctx.lineCap = 'round';
+    const g = e.r*2.8;
+    ctx.beginPath();
+    ctx.moveTo(e.x-g, e.y); ctx.lineTo(e.x+g, e.y);
+    ctx.moveTo(e.x, e.y-g); ctx.lineTo(e.x, e.y+g);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function dibujarFugaz(f){
+  const ang = Math.atan2(f.vy, f.vx);
+  const hh = f.r * 4.2;
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, Math.min(1, f.vida));
+  ctx.translate(f.x, f.y);                                    // cabeza en la posición de la estrella
+  ctx.rotate(ang);
+  ctx.drawImage(cometaSprite, -f.largo, -hh/2, f.largo, hh);  // estela hacia atrás
+  ctx.restore();
+}
+
+function lluviaPetalos(){
+  for(let i = 0; i < 110; i++){
+    chispas.push({
+      x: W/2, y: H*.42, r: rnd(4,11), col: pick(),
+      vx: rnd(-7,7), vy: rnd(-11,-2), g:.20, vida: rnd(70,150),
+      rot: rnd(0,Math.PI*2), vr: rnd(-.15,.15)
+    });
+  }
+}
+
+function loop(){
+  ctx.clearRect(0,0,W,H);
+
+  // 1) escarcha dorada (capa de fondo, movimiento independiente)
+  escarcha.forEach(e => {
+    e.fase += e.vel; e.x += e.vx; e.y += e.vy;
+    if(e.x < -4) e.x = W+4; else if(e.x > W+4) e.x = -4;
+    if(e.y < -4) e.y = H+4; else if(e.y > H+4) e.y = -4;
+    dibujarEscarcha(e);
+  });
+
+  // 2) estrellas (titileo suave + deriva muy sutil, cada una a su ritmo)
+  estrellas.forEach(s => {
+    s.fase += s.vel; s.x += s.vx; s.y += s.vy;
+    if(s.x < -12) s.x = W+12; else if(s.x > W+12) s.x = -12;
+    if(s.y < -12) s.y = H+12; else if(s.y > H+12) s.y = -12;
+    dibujarEstrella(s);
+  });
+
+  // 3) estrellas fugaces (recorren y se desvanecen progresivamente)
+  fugaces.forEach(f => { f.x += f.vx; f.y += f.vy; f.vida -= .011; dibujarFugaz(f); });
+  fugaces = fugaces.filter(f => f.vida > 0 && f.x > -220 && f.x < W+220 && f.y < H+220);
+
+  // 4) chispas (ráfaga de pétalos, se conserva)
+  ctx.globalAlpha = 1;
+  chispas.forEach(c => {
+    c.vy += c.g; c.x += c.vx; c.y += c.vy; c.vida--; c.rot += c.vr;
+    ctx.save();
+    ctx.translate(c.x, c.y); ctx.rotate(c.rot);
+    ctx.globalAlpha = Math.max(0, Math.min(.85, c.vida/70));
+    ctx.fillStyle = c.col;
+    ctx.beginPath();
+    ctx.moveTo(0, -c.r);
+    ctx.bezierCurveTo(c.r, -c.r, c.r, c.r*.85, 0, c.r);
+    ctx.bezierCurveTo(-c.r, c.r*.85, -c.r, -c.r, 0, -c.r);
+    ctx.fill();
+    ctx.restore();
+  });
+  chispas = chispas.filter(c => c.vida > 0 && c.y < H + 40);
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(loop);
+}
+
+if(!reduce){ loop(); programarFugaz(); }
+else { escarcha.forEach(dibujarEscarcha); estrellas.forEach(dibujarEstrella); }
+</script>
+</body>
+</html>
